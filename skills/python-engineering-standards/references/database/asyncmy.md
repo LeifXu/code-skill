@@ -13,6 +13,7 @@
 - **MUST** 值参数通过驱动传递。例 `await cursor.execute("SELECT name FROM items WHERE id = %s", (item_id,))`，命名参数使用驱动支持的 `%(name)s`。不手工给占位符加引号或插入用户值。表名、字段名和排序方向等 SQL 结构不能作为值绑定，只能由业务键映射到固定允许的 SQL 片段，未知键按契约拒绝。
 - **DEFAULT** 批量读用集合查询或分块读取。`IN` 只按元素数量构造占位符，所有元素单独绑定，明确空集合行为。批量写用适用的 `executemany` 或分批语句。按参数、报文容量和事务要求设批次，`executemany` 本身不提供整批原子性。
 - **MUST** 区分 `fetchone()` 返回 `None` 的未命中、执行失败及可识别的数据冲突。按真实错误码和约束语义映射预期冲突，保留意外错误及原因链。核对 `DECIMAL` 与 `Decimal` 的精度、`NULL` 与 `None` 的契约、时间列的转换及会话时区。不能从驱动返回的 `datetime` 推断时区。自定义转换器和特殊值以实际驱动与数据库配置验证。
+- **MUST** 对成功依赖指定行数的关键写入，在提交前按用例预期核对 `cursor.rowcount`。依据实际驱动、数据库、语句及连接选项解释计数，例如 `UPDATE` 默认计实际变更行数，启用 `CLIENT_FOUND_ROWS` 时计匹配行数。结合写入条件及可用证据区分记录不存在、业务条件不满足和并发冲突，执行异常按错误路径处理。计数不足以区分时，按用例需要补充取证。结果不符合预期时进入用例失败分支，并回滚必须原子完成的相关写入。
 
 ## 事务与异常清理
 
@@ -22,6 +23,6 @@
 
 ## 验证
 
-- **MUST** 在授权的隔离目标引擎和驱动版本下验证真实提交、第二步失败回滚、取消或超时后连接可再次借用、提交异常的处理，以及任务涉及的批次和类型映射。使用替身可验证连接传递和失败传播。表结构、索引、字段约束和数据库并发策略使用[数据库设计规范](../../../database-design-standards/SKILL.md)。
+- **MUST** 在授权的隔离目标引擎和驱动版本下验证真实提交、第二步失败回滚、取消或超时后连接可再次借用、提交异常的处理，以及任务涉及的关键写入计数、批次和类型映射。使用替身可验证连接传递和失败传播。表结构、索引、字段约束和数据库并发策略使用[数据库设计规范](../../../database-design-standards/SKILL.md)。
 
-官方资料见 [asyncmy 上游](https://github.com/long2ice/asyncmy)、[Pool](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/pool.pyx)、[Connection](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/connection.pyx)、[Cursor](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/cursors.pyx)、[类型转换](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/converters.pyx)、[MySQL 事务](https://dev.mysql.com/doc/refman/8.4/en/commit.html)、[MariaDB 事务](https://mariadb.com/docs/server/reference/sql-statements/transactions/start-transaction)。
+官方资料见 [asyncmy 上游](https://github.com/long2ice/asyncmy)、[Pool](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/pool.pyx)、[Connection](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/connection.pyx)、[Cursor](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/cursors.pyx)、[类型转换](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/converters.pyx)、[MySQL 事务](https://dev.mysql.com/doc/refman/8.4/en/commit.html)、[MariaDB 事务](https://mariadb.com/docs/server/reference/sql-statements/transactions/start-transaction)及受影响行数文档 [MySQL](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html#function_row-count)、[MariaDB](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/information-functions/row_count)。
