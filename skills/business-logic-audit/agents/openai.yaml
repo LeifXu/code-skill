@@ -1,0 +1,3 @@
+interface:
+  display_name: "业务逻辑审计"
+  short_description: "基于代码与运行证据审计业务流程，验证真实缺陷并排查异常根因"
