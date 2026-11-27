@@ -1,9 +1,23 @@
 # Python 工具链与测试
 
-- **MUST** 从实际执行入口核对 Python、虚拟环境和依赖。复用项目 CI 使用的命令、包管理器和锁文件格式。声明与锁文件同步更新，并验证目标 Python 或平台的适用性。区分可发布库对消费者声明的兼容范围与项目自身可复现的开发或部署环境。
-- **DEFAULT** 新的可安装项目通过 `pyproject.toml` 管理项目及构建元数据，选择项目级虚拟环境。应用在发布或 CI 输入中锁定解析结果。用项目选定的格式化、Lint 和类型检查工具分别验证各自负责的内容。既有 `requirements`、构建或测试配置随项目维护。
-- **OPT-IN** 项目采用 uv 时维护 `uv.lock`，需要阻止隐式更新及检查过期锁文件的 CI 路径使用 `uv sync --locked`。采用 Ruff 时以项目配置运行检查和格式化，确保规则和 Python 目标一致。mypy、Pyright 等按项目采用，验证命令基于配置覆盖实际模块。
-- **DEFAULT** 采用 pytest 的项目用小范围 fixture 管理资源，用参数化表达相同契约的边界。使用 unittest 等既有框架的项目延续现有方式。异步 fixture 和测试用项目选定的插件及循环作用域。替身应改在被测模块实际查找依赖的位置，临时目录、环境变量修改和补丁应在案例结束后清理。
-- **MUST** 运行时行为测试与 Ruff、类型检查或打包验证分别记录。依赖框架注册、驱动或数据库事务语义的效果，用实际入口和隔离依赖验证。
+## uv 与 Python 版本
 
-官方资料见 [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)、[uv 锁定与同步](https://docs.astral.sh/uv/concepts/projects/sync/)、[Ruff 配置](https://docs.astral.sh/ruff/configuration/)、[pytest fixture](https://docs.pytest.org/en/stable/how-to/fixtures.html)。
+- **MUST** 使用 `pyproject.toml` 管理项目元数据、`[project].requires-python`、依赖和开发依赖组。 `requires-python` 是支持范围。 `.python-version` 指定 uv 在项目中优先选择的版本。实际执行的解释器由 uv 选择并应与范围及 CI、部署一致，必要时用 `uv run python --version` 核实。 `uv.lock` 记录依赖解析结果，不能代替解释器或兼容范围声明。
+- **MUST** 用 uv 管理项目依赖、Python 和虚拟环境。应用项目将 `uv.lock` 纳入版本管理并与声明同步。运行入口、测试及工程工具优先用 `uv run`，避免误用系统环境。CI 需拒绝隐式更新或陈旧锁文件时用 `uv sync --locked` 或 `uv run --locked`。库对消费者公布的依赖范围仍由项目元数据定义。
+- **DEFAULT** 新项目查 Python 官方发布页确认当时最新正式稳定版，核对依赖、发布产物和部署平台支持后选用。最新稳定版存在实际阻碍时选择兼容的正式版并记录原因。
+- **MUST** 维护既有项目时核对项目声明、`.python-version`、锁文件、CI 与部署入口。沿用实际 Python 版本及兼容范围。历史项目使用其他环境或依赖管理方式时，按其现有命令执行，迁移或升级须明确授权。
+
+| 任务 | uv 命令举例 |
+| --- | --- |
+| 初始化 | `uv init` |
+| 安装并选择已核对的 Python 版本 | `uv python install <版本>`、`uv python pin <版本>` |
+| 增删项目和开发依赖 | `uv add <依赖>`、`uv add --dev <依赖>`、`uv remove <依赖>` |
+| 更新依赖解析与同步环境 | `uv lock`、`uv sync` |
+| 在项目环境运行 | `uv run python <脚本>`、`uv run pytest`、`uv run ruff check .` |
+
+## 测试与静态检查
+
+- **DEFAULT** Ruff、pytest 和类型检查工具按项目配置运行。Ruff 的目标版本与项目兼容范围一致，mypy 或 Pyright 的配置覆盖实际模块。pytest 用小范围 fixture 和参数化管理资源及边界。既有 unittest 与其他项目工具可继续维护。异步测试用实际采用的插件和事件循环作用域。
+- **MUST** 普通 Service 测试通过构造器或显式参数注入替身，验证调用方能观察的结果。需要补丁时在被测模块查找依赖的位置应用，测试结束恢复环境和配置。运行时测试、Lint、类型检查与打包分别报告，执行范围按变更影响决定。
+
+官方资料见 [Python 正式发布](https://www.python.org/downloads/)、[uv 项目管理](https://docs.astral.sh/uv/guides/projects/)、[uv Python 版本](https://docs.astral.sh/uv/concepts/python-versions/)、[uv 锁定与同步](https://docs.astral.sh/uv/concepts/projects/sync/)、[Ruff 配置](https://docs.astral.sh/ruff/configuration/)、[pytest fixture](https://docs.pytest.org/en/stable/how-to/fixtures.html)。

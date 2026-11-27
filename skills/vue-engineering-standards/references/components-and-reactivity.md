@@ -1,5 +1,7 @@
 # Vue 3 组件、响应式与 Composable
 
+本参考适用于 Vue 3。已有 Options API 项目沿用已采用的组件写法，按实际版本选取适用的 API。
+
 ## 组件契约
 
 - **DEFAULT** 一个 SFC 表达清楚的界面职责，按独立交互、状态生命周期或真实复用拆分。公开 Props、Emits、Slots 及必要的模板引用接口。事件描述变化和用户意图，slot 传递调用方可用的上下文。只用 `defineExpose` 公开确有调用方的命令式接口。

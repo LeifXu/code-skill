@@ -1,19 +1,20 @@
 ---
 name: vue-engineering-standards
-description: 设计、修改、重构或测试 Vue 组件、响应式状态、Composable、路由或前端交互时使用。主要覆盖 Vue 3，并按实际版本处理 Vue 2、状态库和路由兼容性。
+description: 设计、实现、重构或测试 Vue 项目、组件、响应式、状态或前端交互时使用。新项目默认 Vue 3，Vue 2 历史项目先查阅版本对应的维护规范。
 ---
 
 # Vue 前端工程规范
 
 **MUST** 在适用范围内遵守。**DEFAULT** 用于新项目或新实现，允许有依据的项目差异。**OPT-IN** 仅在项目明确采用时生效。
 
-**MUST** 从锁文件和构建配置辨认 Vue 运行时、SFC 编译器及实际使用的路由、状态库和测试工具版本。**DEFAULT** Vue 3 新 SFC 在项目支持且没有相反约定时采用 Composition API 与 `<script setup>`。Vue 2 和既有 Options API 维护沿用当前实现与项目约定。
+- **DEFAULT** 新建 Vue 项目使用 Vue 3，沿用其组件、响应式和状态管理惯用法。新 Vue 3 SFC 默认用 Composition API 与 `<script setup>`。既有 Vue 3 Options API 项目可继续沿用当前风格。
+- **MUST** 根据实际 Vue 运行时、SFC 编译器及生态依赖版本选择可用 API。Vue 2 先查维护参考，Vue 3 专用实现仅用于相应版本。Vue 及生态依赖的升级或迁移须有明确授权。
 
 | 当前任务 | 查阅 |
 | --- | --- |
-| Vue 3 组件接口、响应式、副作用与 Composable | [组件与响应式](references/components-and-reactivity.md) |
-| 状态所有权、Pinia、Vue Router、异步页面数据 | [状态、路由与请求](references/state-and-routing.md) |
-| 组件、交互、页面样式与 SFC 验证 | [工程验证](references/testing.md) |
-| Vue 2 兼容行为及 Vue 2.7 差异 | [Vue 2 维护](references/vue2.md) |
+| 新建 Vue 项目或开发 Vue 3 组件 | 按需查[组件与响应式](references/components-and-reactivity.md)、[状态、路由与请求](references/state-and-routing.md) |
+| Vue TypeScript 组件 | 对应 Vue 版本的规则及相关 [TypeScript 工程规范](../typescript-engineering-standards/SKILL.md) |
+| Vue 2 历史项目维护 | 先查 [Vue 2 维护](references/vue2.md)，再按该文件查共享条款 |
+| 组件与交互测试、页面样式验证 | [工程验证](references/testing.md)，视觉及交互设计按下文路由 |
 
-类型设计、外部数据的类型边界和 TS 配置按需要选读 [TypeScript 工程规范](../typescript-engineering-standards/SKILL.md)。交互、可访问性和视觉设计走 [UI/UX](../ui-ux-pro-max/SKILL.md)，共享 token 和组件系统走[设计系统](../design-system/SKILL.md)，品牌约束走[品牌](../brand/SKILL.md)，既有界面视觉重整按任务采用 [unslop](../unslop/SKILL.md)。
+**MUST** TypeScript 项目的类型设计、外部数据类型边界和 TS 配置遵循表中的 TypeScript 规范。交互、可访问性和视觉设计走 [UI/UX](../ui-ux-pro-max/SKILL.md)，共享 token 和组件系统走[设计系统](../design-system/SKILL.md)，品牌约束走[品牌](../brand/SKILL.md)，既有界面视觉重整按任务采用 [unslop](../unslop/SKILL.md)。
