@@ -14,9 +14,9 @@
 
 ## 架构边界测试
 
-**Go 强制要求**：新建服务时建立随 `go test ./...` 默认执行的架构测试。架构边界、基础包结构或允许与禁止的依赖约定发生变化时，必须同步更新该测试。纯文字架构设计应根据[现有依赖方向](01-系统架构与包结构.md#go-包与依赖方向)及项目约定写明测试需验证的边界。
+**Go 强制要求**：新建服务时建立随 `go test ./...` 默认执行的架构测试。架构边界、基础包结构或允许与禁止的依赖约定发生变化时，必须同步更新该测试。纯文字架构设计应根据[包与依赖方向](architecture-and-wiring.md#go-包与依赖方向)及项目约定写明测试需验证的边界。
 
-例如 Controller 禁止依赖 Storage、Model 或 ORM，Service 禁止依赖 Gin、ORM 或具体 Storage，Storage 禁止依赖接口 DTO。Storage 可实现 Service 定义的接口，initialize 可导入双方。[骨架测试](../assets/templates/gin-layered-skeleton/internal/architecture_test.go)演示检查生产包的 Controller 和 Service 直接导入。项目另设领域包、缓存客户端或外部 SDK 时，按项目的依赖约束补充检查。
+例如 Controller 禁止依赖 Storage、Model 或 ORM，Service 禁止依赖 Gin、ORM 或具体 Storage，Storage 禁止依赖接口 DTO；Storage 可实现 Service 定义的接口，initialize 可导入双方。[骨架测试](../assets/templates/gin-layered-skeleton/internal/architecture_test.go)演示检查生产包的 Controller 和 Service 直接导入。项目另设领域包、缓存客户端或外部 SDK 时，按项目的依赖约束补充检查。
 
 ## HTTP 契约测试
 

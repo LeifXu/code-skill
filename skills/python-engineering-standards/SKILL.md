@@ -7,7 +7,7 @@ description: 设计、实现、重构或测试 Python 脚本、数据处理、�
 
 **MUST** 在适用范围内遵守。**DEFAULT** 是新项目或新实现的默认规则，偏离须有依据。**OPT-IN** 仅在项目明确采用时生效。
 
-- **MUST** 用 `pyproject.toml` 声明版本范围和依赖，用 uv 管理 Python、虚拟环境和依赖。**DEFAULT** 新项目选最新且依赖支持的 Python 正式稳定版。
+- **MUST** 新建项目（及已采用 uv 的项目）用 `pyproject.toml` 声明版本范围和依赖，用 uv 管理 Python、虚拟环境和依赖。**DEFAULT** 新项目选最新且依赖支持的 Python 正式稳定版。
 - **MUST** 新建 Web/API 后端用 FastAPI、Pydantic，显式注入服务、持久化组件、资源和客户端。MySQL/MariaDB 用 asyncmy 和参数化原生 SQL，保持无 ORM。
 - **MUST** 既有项目遵循 Python 兼容范围、技术栈和公开契约。工具链、框架、驱动或架构迁移须明确授权。
 

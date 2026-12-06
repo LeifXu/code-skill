@@ -1,17 +1,5 @@
 {
   "version": 3,
-  "skills": {
-    "unslop": {
-      "source": "heydamir/unslop",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heydamir/unslop.git",
-      "ref": "main",
-      "commit": "620163eedb3529d9cd23a3994ed8d287d06f760d",
-      "skillPath": "skills/unslop/SKILL.md",
-      "skillFolderHash": "4cdf499cc970935529847a374846b3cb336e4c63",
-      "installedAt": "2026-11-21T13:26:40.799Z",
-      "updatedAt": "2026-11-21T13:26:40.799Z"
-    }
-  },
+  "skills": {},
   "dismissed": {}
 }

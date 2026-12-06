@@ -1,7 +1,0 @@
-interface:
-  display_name: "Go Backend Engineering Standards"
-  short_description: "Engineering standards for Go/Gin services"
-  default_prompt: "Use $golang-backend-engineering-standards to implement, review, or refactor a layered Gin-based Go backend change."
-
-policy:
-  allow_implicit_invocation: true

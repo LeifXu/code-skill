@@ -1,19 +1,13 @@
-# Update brand guidance
+# Update Brand Guidance
 
-Use only for a requested brand change. Derive colors, typography, voice and scope from the user and existing project guidance; ask only for consequential missing choices.
+Use only for an explicitly requested brand change; a brand review stays read-only. Derive colors, typography, voice and scope from the user and existing project guidance, asking only for consequential missing choices.
 
-1. Find the project's actual source of brand truth and authorized outputs. Do not impose `docs/brand-guidelines.md` or `assets/design-tokens.*` on a project using other conventions.
-2. Apply the requested identity or voice changes, preserving unrelated decisions.
-3. If synchronization is in scope, check compatibility and preview the bundled script as described below. A brand review stays read-only.
-4. Verify affected brand values and their rendered use where relevant. Pure visual validation normally uses the existing preview, not a production build. Report actual checks and limitations.
-5. Summarize the brand decisions and changed artifacts. Do not install dependencies, generate sample images or invoke other skills as compulsory completion steps.
-
-The script reads colors from `docs/brand-guidelines.md` and creates or updates `assets/design-tokens.json` in the project root. It also rewrites the brand label and color references and removes the old coral, purple and mint keys. Check that these changes fit the project. CSS generation uses the sibling `design-system/scripts/generate-tokens.cjs` and targets `assets/design-tokens.css`.
-
-From the project root, set `brand_dir` to the installed directory containing the [brand SKILL.md](../SKILL.md), then preview:
-
-```bash
-node "$brand_dir/scripts/sync-brand-to-tokens.cjs" --dry-run
-```
-
-The dry run prints extracted colors and a truncated primitive palette. Check the input roles and intended JSON and CSS changes before running the same command without `--dry-run`. Only apply it when those writes are authorized. Verify both outputs afterward if CSS is required, since a missing or failed generator can leave only the JSON updated.
+1. Locate the project's actual source of brand truth and authorized outputs. Do not impose `docs/brand-guidelines.md` or `assets/design-tokens.*` on a project using other conventions.
+2. Apply the requested identity or voice changes while preserving unrelated decisions. When creating new brand guidelines from scratch, use [brand-guidelines-starter.md](../templates/brand-guidelines-starter.md) (structured so `colors.*`, `typography.*`, `voice.*`, and `logo.*` remain machine-readable).
+3. If token synchronization is in scope and the project uses the compatible `docs/brand-guidelines.md` → `assets/design-tokens.{json,css}` layout (note: `sync-brand-to-tokens.cjs` rewrites brand color references and removes starter `coral`/`purple`/`mint` keys), preview first when `node` is available:
+   ```bash
+   brand_dir="$HOME/.agents/skills/brand"
+   node "$brand_dir/scripts/sync-brand-to-tokens.cjs" --dry-run
+   ```
+   Inspect extracted roles and intended changes before running without `--dry-run`, and verify both JSON and CSS outputs afterward. If `node` is unavailable, update authorized token files directly without modifying the environment.
+4. Preview affected visual states on the existing development page where applicable rather than running a production build for visual checks. Summarize changed artifacts and any unverified gaps without invoking compulsory extra workflows.

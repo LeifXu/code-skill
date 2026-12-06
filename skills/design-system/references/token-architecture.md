@@ -1,224 +1,58 @@
-# Token Architecture
+# Token Architecture & Scales
 
-Three-layer token system for scalable, themeable design systems.
+Follow the project's existing token naming and format first. For new systems, organize tokens into three layers so themes and components evolve independently:
 
-## Layer Overview
+| Layer | Role | Examples | When to Change |
+|-------|------|----------|----------------|
+| **1. Primitive** | Raw context-free scales | `--color-blue-600`, `--space-4` | Rarely (foundational) |
+| **2. Semantic** | Purpose-based aliases | `--color-primary`, `--spacing-section` | Theme switching (light/dark/brand) |
+| **3. Component** | Scoped overrides | `--button-bg`, `--card-padding` | Per-component customization |
 
-```
-┌─────────────────────────────────────────┐
-│  Component Tokens                       │  Per-component overrides
-│  --button-bg, --card-padding            │
-├─────────────────────────────────────────┤
-│  Semantic Tokens                        │  Purpose-based aliases
-│  --color-primary, --spacing-section     │
-├─────────────────────────────────────────┤
-│  Primitive Tokens                       │  Raw design values
-│  --color-blue-600, --space-4            │
-└─────────────────────────────────────────┘
-```
+**Naming convention**: `--{category}-{item}-{variant}-{state}` (e.g., `--color-primary-hover`, `--button-secondary-bg`, `--space-section-sm`). Components consume **semantic** or **component** tokens, never raw primitives directly.
 
-## Why Three Layers?
+## Layer 1: Primitive Scales
 
-| Layer | Purpose | When to Change |
-|-------|---------|----------------|
-| Primitive | Base values (colors, sizes) | Rarely - foundational |
-| Semantic | Meaning assignment | Theme switching |
-| Component | Component customization | Per-component needs |
+- **Color ramps**: Neutral gray (`50`–`950`), brand primary (`50`–`900`), and status primitives (green `500/600`, yellow `500/600`, red `500/600`, blue `500`).
+- **Spacing (4px base)**: `0`, `px` (1px), `0-5` (2px), `1` (4px), `1-5` (6px), `2` (8px), `2-5` (10px), `3` (12px), `3-5` (14px), `4` (16px), `5` (20px), `6` (24px), `7` (28px), `8` (32px), `9` (36px), `10` (40px), `12` (48px), `14` (56px), `16` (64px), `20` (80px), `24` (96px).
+- **Typography**:
+  - Sizes: `xs` (12px/0.75rem), `sm` (14px), `base` (16px), `lg` (18px), `xl` (20px), `2xl` (24px), `3xl` (30px), `4xl` (36px), `5xl` (48px).
+  - Line heights: `none` (1), `tight` (1.25), `snug` (1.375), `normal` (1.5), `relaxed` (1.625), `loose` (2).
+  - Weights: `normal` (400), `medium` (500), `semibold` (600), `bold` (700).
+  - Tracking: `tighter` (-0.05em), `tight` (-0.025em), `normal` (0), `wide` (0.025em), `wider` (0.05em).
+- **Radius**: `none` (0), `sm` (2px), `default` (4px), `md` (6px), `lg` (8px), `xl` (12px), `2xl` (16px), `3xl` (24px), `full` (9999px).
+- **Shadows**: `none`, `sm`, `default`, `md`, `lg`, `xl`, `2xl`, `inner` using low-opacity neutral black (`rgb(0 0 0 / 0.05..0.25)`).
+- **Motion & Z-index**:
+  - Durations: `75ms`, `100ms`, `150ms` (`--duration-fast`), `200ms` (`--duration-normal`), `300ms` (`--duration-slow`), `500ms`, `700ms`, `1000ms`.
+  - Z-index: `auto`, `0..50`, `dropdown: 1000`, `sticky: 1100`, `modal: 1200`, `popover: 1300`, `tooltip: 1400`.
 
-## Layer 1: Primitive Tokens
+## Layer 2: Semantic Tokens & Dark Mode
 
-Raw design values without semantic meaning.
+Pair surface/intent tokens with explicit foreground and state aliases:
 
-```css
-:root {
-  /* Colors */
-  --color-gray-50: #F9FAFB;
-  --color-gray-900: #111827;
-  --color-blue-500: #3B82F6;
-  --color-blue-600: #2563EB;
-
-  /* Spacing (4px base) */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-4: 1rem;     /* 16px */
-  --space-6: 1.5rem;   /* 24px */
-
-  /* Typography */
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-default: 0.5rem;
-  --radius-lg: 0.75rem;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-default: 0 1px 3px rgb(0 0 0 / 0.1);
-}
-```
-
-## Layer 2: Semantic Tokens
-
-Purpose-based aliases that reference primitives.
+- **Surfaces**: `background` / `foreground`, `card` / `card-foreground`, `popover` / `popover-foreground`.
+- **Intents**: `primary`, `secondary`, `muted`, `accent`, `destructive` (each with `-foreground`, plus `-hover` / `-active` where interactive), and status (`success`, `warning`, `error`, `info` with `-foreground`).
+- **Controls & Layout**: `border`, `input`, `ring` (`--ring-width: 2px`, `--ring-offset: 2px`), `--opacity-disabled: 0.5`; spacing (`component-{xs,sm,DEFAULT,lg}`, `section-{sm,DEFAULT,lg}`, `page-{x,y}`); typography (`heading-{DEFAULT,lg,xl}`, `body-{sm,DEFAULT,lg}`, `label`, `caption`).
+- **Dark mode**: Override **only semantic tokens** under `.dark` (e.g., remap `--color-background` to `gray-950`, `--color-card` to `gray-900`, `--color-border` to `gray-800`) so components adapt without selector duplication.
 
 ```css
 :root {
-  /* Background */
   --color-background: var(--color-gray-50);
   --color-foreground: var(--color-gray-900);
-
-  /* Primary */
   --color-primary: var(--color-blue-600);
-  --color-primary-hover: var(--color-blue-700);
-
-  /* Secondary */
-  --color-secondary: var(--color-gray-100);
-  --color-secondary-foreground: var(--color-gray-900);
-
-  /* Muted */
-  --color-muted: var(--color-gray-100);
-  --color-muted-foreground: var(--color-gray-500);
-
-  /* Destructive */
-  --color-destructive: var(--color-red-600);
-  --color-destructive-foreground: white;
-
-  /* Spacing */
-  --spacing-component: var(--space-4);
-  --spacing-section: var(--space-6);
+  --color-primary-foreground: #ffffff;
 }
-```
-
-## Layer 3: Component Tokens
-
-Component-specific tokens referencing semantic layer.
-
-```css
-:root {
-  /* Button */
-  --button-bg: var(--color-primary);
-  --button-fg: white;
-  --button-hover-bg: var(--color-primary-hover);
-  --button-padding-x: var(--space-4);
-  --button-padding-y: var(--space-2);
-  --button-radius: var(--radius-default);
-
-  /* Input */
-  --input-bg: var(--color-background);
-  --input-border: var(--color-gray-300);
-  --input-focus-ring: var(--color-primary);
-  --input-padding: var(--space-2) var(--space-3);
-
-  /* Card */
-  --card-bg: var(--color-background);
-  --card-border: var(--color-gray-200);
-  --card-padding: var(--space-4);
-  --card-radius: var(--radius-lg);
-  --card-shadow: var(--shadow-default);
-}
-```
-
-## Dark Mode
-
-Override semantic tokens for dark theme:
-
-```css
 .dark {
-  --color-background: var(--color-gray-900);
+  --color-background: var(--color-gray-950);
   --color-foreground: var(--color-gray-50);
-  --color-muted: var(--color-gray-800);
-  --color-muted-foreground: var(--color-gray-400);
-  --color-secondary: var(--color-gray-800);
 }
 ```
 
-## Naming Convention
+## Layer 3: Component Tokens & Organization
 
-```
---{category}-{item}-{variant}-{state}
+Bind component properties to semantic tokens so variants only swap local variables:
 
-Examples:
---color-primary           # category-item
---color-primary-hover     # category-item-state
---button-bg-hover         # component-property-state
---space-section-sm        # category-semantic-variant
-```
+- **Button**: `bg`, `fg`, `hover-bg`, `active-bg`, variant overrides (`secondary-*`, `outline-*`, `ghost-*`, `destructive-*`), `padding-{x,y}` (`sm`/`lg`), `radius`, `font-{size,weight}`.
+- **Input**: `bg`, `border`, `fg`, `placeholder`, `focus-{border,ring}`, `error-{border,fg}`, `disabled-{bg,fg}`, `padding-{x,y}`, `radius`.
+- **Card / Dialog / Alert / Badge / Table**: surface `bg`/`fg`/`border`/`shadow`, spacing (`padding`, `gap`, cell `padding-{x,y}`), `radius`, and `dialog-overlay-bg` / `dialog-max-width`.
 
-## Categories
-
-| Category | Examples |
-|----------|----------|
-| color | primary, secondary, muted, destructive |
-| space | 1, 2, 4, 8, section, component |
-| font-size | xs, sm, base, lg, xl |
-| radius | sm, default, lg, full |
-| shadow | sm, default, lg |
-| duration | fast, normal, slow |
-
-## File Organization
-
-```
-tokens/
-├── primitives.css     # Raw values
-├── semantic.css       # Purpose aliases
-├── components.css     # Component tokens
-└── index.css          # Imports all
-```
-
-Or single file with layer comments:
-
-```css
-/* === PRIMITIVES === */
-:root { ... }
-
-/* === SEMANTIC === */
-:root { ... }
-
-/* === COMPONENTS === */
-:root { ... }
-
-/* === DARK MODE === */
-.dark { ... }
-```
-
-## Migration from Flat Tokens
-
-Before (flat):
-```css
---button-primary-bg: #2563EB;
---button-secondary-bg: #F3F4F6;
-```
-
-After (three-layer):
-```css
-/* Primitive */
---color-blue-600: #2563EB;
---color-gray-100: #F3F4F6;
-
-/* Semantic */
---color-primary: var(--color-blue-600);
---color-secondary: var(--color-gray-100);
-
-/* Component */
---button-bg: var(--color-primary);
---button-secondary-bg: var(--color-secondary);
-```
-
-## W3C DTCG Alignment
-
-Token JSON format (W3C Design Tokens Community Group):
-
-```json
-{
-  "color": {
-    "blue": {
-      "600": {
-        "$value": "#2563EB",
-        "$type": "color"
-      }
-    }
-  }
-}
-```
+Split into `tokens/{primitives,semantic,components,index}.css` or group by layer comments in a single stylesheet. When authoring JSON token sources (e.g., [design-tokens-starter.json](../templates/design-tokens-starter.json)), follow W3C DTCG (`{"$value": "#2563EB", "$type": "color"}`). When migrating flat tokens (`--button-primary-bg: #2563EB`), extract raw values to primitives first, alias intent in semantic, then point component tokens to semantic.
