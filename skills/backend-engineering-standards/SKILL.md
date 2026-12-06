@@ -16,4 +16,4 @@ description: 设计或修改后端服务的用例边界、事务、API 契约、
 | 日志、追踪、指标或异常恢复 | [可观测性](references/observability.md) |
 | 新增或改变业务行为、选择测试证据 | [同变更补测与测试边界](references/testing.md) |
 
-语言及框架规范决定类型、工具和适配方式。表结构、字段约束、迁移和数据库并发算法归[数据库设计规范](../database-design-standards/SKILL.md)。代码变更审核与既有业务异常调查分别沿用 `code-review` 和 `business-logic-audit`。
+语言及框架规范决定类型、工具和适配方式。表结构、字段约束、查询性能、迁移和数据库并发算法归[数据库设计规范](../database-design-standards/SKILL.md)。

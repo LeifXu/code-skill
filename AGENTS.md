@@ -18,8 +18,8 @@
 - 具体实现按任务使用适用的语言 Skill 和项目已有框架规范。Go/Gin 的架构设计、实现、重构或测试编写使用 `golang-backend-engineering-standards`，编写测试查阅其中的测试规范。普通解释、日志阅读、脚本或局部修改按实际影响选取规范。
 - Python、TypeScript、Rust 和 Java 的设计、实现、重构或测试，按需查阅对应的 `python-engineering-standards`、`typescript-engineering-standards`、`rust-engineering-standards` 或 `java-engineering-standards`。Vue 组件、响应式、状态管理和前端工程使用 `vue-engineering-standards`，涉及 TypeScript 时选读相关语言规则，涉及视觉或交互设计时使用相应 UI/UX Skill。
 - 框架专项只在项目实际采用且任务涉及该机制时选读。多技术栈项目按本次改动的边界选取规范，已读的入口与条款直接复用。
-- 设计或修改关系模型、表结构、字段契约、主外键、索引、约束、结构迁移或数据回填时，使用 `database-design-standards`。普通只读查询按需处理。ORM 映射或类型变化按影响查阅语言侧持久化规范，涉及数据库字段契约时同时使用数据库规范。加载规范不授权执行 DDL、数据修改、迁移或生产操作。
-- 审核代码变更、检查变更中的 Bug 或修复后复审时，使用 `code-review`。调查既有业务行为、业务异常及其根因时，使用 `business-logic-audit`。
+- 设计或修改关系模型、表结构、字段契约、主外键、索引、约束、结构迁移或数据回填，以及分析查询性能、索引命中、执行计划或慢查询时，使用 `database-design-standards`。无性能疑问的普通只读查询按需处理。ORM 映射或类型变化按影响查阅语言侧持久化规范，涉及数据库字段契约时同时使用数据库规范。加载规范不授权执行 DDL、数据修改、迁移、配置变更或生产操作。
+- 代码变更审核和修复后复审使用 `code-review`。按项目根目录的 `BUSINESS.md` 核对业务规则与实现时，使用 `business-logic-audit`。一般异常排查直接沿日志、数据和执行路径调查，无需 `BUSINESS.md`。
 - 完成涉及实质性业务逻辑、接口契约、权限、数据一致性、事务、并发或跨模块影响的代码修改后，交付前使用 `code-review` 检查本次变更及潜在回归。测试通过不能替代代码审核。简单、低风险的局部修改按实际需要验证。
 - 已进入审核修复闭环时，继承现有审核状态、授权范围及终止条件，不重复启动完整审核，不通过重新调用 Skill 重置审核轮数。
 

@@ -18,4 +18,4 @@ description: 设计、实现、重构或测试 Rust CLI、系统工具、库和�
 | Axum 路由、Extractor、状态和应答 | [Axum](references/frameworks/axum.md) |
 | SQLx 连接池、事务和查询映射 | [SQLx](references/frameworks/sqlx.md) |
 
-后端任务按影响选读[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)、[API 与错误](../backend-engineering-standards/references/api-and-errors.md)、[可观测性](../backend-engineering-standards/references/observability.md)或[业务行为测试](../backend-engineering-standards/references/testing.md)。字段契约、表结构、迁移及数据库并发策略由[数据库设计规范](../database-design-standards/SKILL.md)维护。
+后端任务按影响选读[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)、[API 与错误](../backend-engineering-standards/references/api-and-errors.md)、[可观测性](../backend-engineering-standards/references/observability.md)或[业务行为测试](../backend-engineering-standards/references/testing.md)。字段契约、表结构、查询性能、迁移及数据库并发策略由[数据库设计规范](../database-design-standards/SKILL.md)维护。

@@ -19,7 +19,7 @@ description: 设计、实现、重构或测试 Python 脚本、数据处理、�
 - FastAPI 路由或装配读[框架规范](references/frameworks/fastapi.md)的「HTTP 绑定与依赖解析」，涉及资源时加读「资源作用域与事务」。新增或变更接口契约读[通用 API 与错误](../backend-engineering-standards/references/api-and-errors.md)，FastAPI 同读「验证」。
 - **MUST** 设计或变更 FastAPI 装配、Service、Repository 或其他跨组件依赖时，读[普通 Python 显式依赖注入](references/code-and-types.md#显式依赖注入)。
 - asyncmy 按影响选读[驱动规范](references/database/asyncmy.md)的「连接池、连接与 Cursor」「SQL 与结果」「事务与异常清理」。关键写入须读「SQL 与结果」。涉及并发、取消或资源所有权读[异步与资源](references/concurrency-and-resources.md)。
-- 后端按需读[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)的「用例与协议」「依赖与资源」，涉及事务须读「原子性」。日志与故障排查读[可观测性](../backend-engineering-standards/references/observability.md)。字段、关系、迁移及数据库并发用[数据库设计规范](../database-design-standards/SKILL.md)。
+- 后端按需读[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)的「用例与协议」「依赖与资源」，涉及事务须读「原子性」。日志与故障排查读[可观测性](../backend-engineering-standards/references/observability.md)。字段、关系、查询性能、迁移及数据库并发用[数据库设计规范](../database-design-standards/SKILL.md)。
 - 测试或静态检查读[Python 测试](references/tooling-and-testing.md#测试与静态检查)，按需补读[通用行为测试](../backend-engineering-standards/references/testing.md)及相关框架或驱动的「验证」。
 
 ## 交付前自检

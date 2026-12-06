@@ -23,6 +23,6 @@
 
 ## 验证
 
-- **MUST** 在授权的隔离目标引擎和驱动版本下验证真实提交、第二步失败回滚、取消或超时后连接可再次借用、提交异常的处理，以及任务涉及的关键写入计数、批次和类型映射。使用替身可验证连接传递和失败传播。表结构、索引、字段约束和数据库并发策略使用[数据库设计规范](../../../database-design-standards/SKILL.md)。
+- **MUST** 在授权的隔离目标引擎和驱动版本下验证真实提交、第二步失败回滚、取消或超时后连接可再次借用、提交异常的处理，以及任务涉及的关键写入计数、批次和类型映射。使用替身可验证连接传递和失败传播。表结构、索引、字段约束和数据库并发策略使用[数据库设计规范](../../../database-design-standards/SKILL.md)，查询性能与执行计划见[查询性能与索引优化](../../../database-design-standards/references/query-performance.md)。
 
 官方资料见 [asyncmy 上游](https://github.com/long2ice/asyncmy)、[Pool](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/pool.pyx)、[Connection](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/connection.pyx)、[Cursor](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/cursors.pyx)、[类型转换](https://github.com/long2ice/asyncmy/blob/v0.2.14/asyncmy/converters.pyx)、[MySQL 事务](https://dev.mysql.com/doc/refman/8.4/en/commit.html)、[MariaDB 事务](https://mariadb.com/docs/server/reference/sql-statements/transactions/start-transaction)及受影响行数文档 [MySQL](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html#function_row-count)、[MariaDB](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/information-functions/row_count)。

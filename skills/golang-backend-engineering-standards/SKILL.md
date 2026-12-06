@@ -17,7 +17,7 @@ description: 设计、实现、重构、测试或评审 Go 后端服务时，查
 | Controller、绑定、API 契约 | [02](references/02-入口层规范.md)。增改路由、公开字段、错误或 API 行为加 [06](references/06-API设计规范.md)、[共享 API](../backend-engineering-standards/references/api-and-errors.md)、09§HTTP 契约测试。项目采用才查 [06a](references/06a-Web-SaaS项目API约定.md) |
 | 查询、ORM 映射 | [05](references/05-Go持久化规范.md)§映射与查询。关键写入加 05§关键写入结果 |
 | 数据库事务 | 03§事务绑定、05§关键写入结果、共享服务§原子性。使用 GORM 加 05§GORM 事务执行 |
-| 表、键及生成（含公开业务 ID）、字段契约、约束、索引、并发算法、迁移、回填、初始化 | [数据库专项](../database-design-standards/SKILL.md)按决策选读 |
+| 表、键及生成（含公开业务 ID）、字段契约、约束、索引、查询性能、并发算法、迁移、回填、初始化 | [数据库专项](../database-design-standards/SKILL.md)按决策选读，查询调优见[查询性能](../database-design-standards/references/query-performance.md) |
 | 日志、追踪、故障处理、错误码 | 观测查 [07](references/07-日志与可观测性规范.md)与[共享观测](../backend-engineering-standards/references/observability.md)。错误处理查 [08§Go 错误链](references/08-错误处理与代码注释规范.md#go-错误链与入口映射)、共享 API§错误与响应。改码加 08§字符串码与历史兼容 |
 | 业务行为变更、补测或评审测试 | 09、[共享行为测试](../backend-engineering-standards/references/testing.md) |
 | 格式、命名、代码组织 | [10](references/10-Go代码风格与格式化规范.md)§1、§2、§7，按需选 |

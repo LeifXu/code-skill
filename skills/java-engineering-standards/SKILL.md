@@ -17,4 +17,4 @@ description: 设计、实现、重构或测试 Java 应用、工具和后端服�
 | Spring Bean、HTTP、配置、异常或声明式事务 | [版本、Bean 与 HTTP](references/frameworks/spring.md#版本bean-与-http) 或[声明式事务](references/frameworks/spring.md#声明式事务) |
 | MyBatis Mapper、动态 SQL、映射和会话 | [MyBatis](references/frameworks/mybatis.md) |
 
-后端工作的 [API 与错误](../backend-engineering-standards/references/api-and-errors.md)、[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)、[可观测性](../backend-engineering-standards/references/observability.md)与[业务行为测试](../backend-engineering-standards/references/testing.md)按实际影响选读。数据库字段契约及结构使用[数据库设计规范](../database-design-standards/SKILL.md)。
+后端工作的 [API 与错误](../backend-engineering-standards/references/api-and-errors.md)、[服务边界与事务](../backend-engineering-standards/references/service-boundaries.md)、[可观测性](../backend-engineering-standards/references/observability.md)与[业务行为测试](../backend-engineering-standards/references/testing.md)按实际影响选读。数据库字段契约、结构及查询性能使用[数据库设计规范](../database-design-standards/SKILL.md)。

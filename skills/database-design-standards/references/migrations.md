@@ -15,15 +15,25 @@
 按数据规模和环境约束评估批量、事务时长、锁等待与复制延迟；没有运行证据时标为待验证，而非给出保证。
 初始化数据使用稳定业务键，区分插入缺失项和覆盖已有项，演示数据不得混入生产初始化。
 
+## 在线 DDL 与锁风险
+
+- **锁等待队列效应**：大表 DDL 若被未提交的长事务阻塞而等待元数据锁（MDL）或表级排他锁，后续对该表的新读写请求会排队阻塞甚至拖垮连接池。执行前先排查长事务并设置锁等待超时。
+- **MySQL / MariaDB**：对支持在线变更的 DDL 显式声明 `ALGORITHM=INSTANT` 或 `ALGORITHM=INPLACE, LOCK=NONE`，避免静默退化为全表拷贝或阻塞读写（不支持时立即失败）。无法在线执行、高并发大表或需控制复制延迟时，评估影子表工具（如 `gh-ost`、`pt-online-schema-change`），并提前核对触发器、外键和唯一键前提。
+- **PostgreSQL**：执行 DDL 前先在会话设置 `lock_timeout`（必要时配合重试）。新增 `CHECK` 或外键约束先使用 `NOT VALID` 再单独 `VALIDATE CONSTRAINT`，避免验证期间持有 `ACCESS EXCLUSIVE` 锁；增删索引使用 `CONCURRENTLY`（见[查询性能与索引优化](query-performance.md)）。
+
 ## 失败恢复
 
 区分数据库事务回滚、反向迁移、应用回退与数据恢复。删除或精度丢失通常无法靠重建字段恢复；执行前明确恢复来源和授权范围。
 迁移文件默认作为版本化记录维护，不重写已经执行的历史以伪装新状态；遵循项目工具的校验和及执行顺序。
-DDL 能否在事务中执行、是否隐式提交、在线索引及锁行为由引擎和版本决定。MySQL 多种 DDL 会隐式提交，不能把事务包裹视为整次迁移可回滚的保证。
+DDL 能否在事务中执行及是否隐式提交由引擎和版本决定；MySQL 多种 DDL 会隐式提交，不能把事务包裹视为整次迁移可回滚的保证。
 
 ## 验证与交付
 
 按需验证升级、失败后重试、关键旧版本读写、历史数据与约束效果。核对行数之外还要验证业务不变量和字段往返，不能只凭脚本退出码判定完整成功。
-报告步骤、执行前提、不可逆点及未验证风险；是否连接真实数据库和执行变更遵循核心文件授权边界。
+报告步骤、执行前提、不可逆点及未验证风险。
 
-参考：[MySQL 隐式提交](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html)。实际能力以目标版本为准。
+## 官方依据
+
+- [MySQL 隐式提交](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html)
+- [MySQL InnoDB 在线 DDL](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html)
+- [PostgreSQL ALTER TABLE 与锁级别](https://www.postgresql.org/docs/17/sql-altertable.html)

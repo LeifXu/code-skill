@@ -1,3 +1,3 @@
 interface:
-  display_name: "业务逻辑审计"
-  short_description: "基于代码与运行证据审计业务流程，验证真实缺陷并排查异常根因"
+  display_name: "专项业务逻辑审核"
+  short_description: "依据项目 BUSINESS.md 核对业务流程、已确认的规则与不变量"
