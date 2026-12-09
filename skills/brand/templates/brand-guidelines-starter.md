@@ -51,9 +51,8 @@
 
 ### Accessibility
 
-- Text on white background: 7.2:1 contrast ratio (AAA)
-- Primary on white: 4.6:1 contrast ratio (AA)
-- All interactive elements meet WCAG 2.1 AA standards
+- Text Primary (`#111827`) on white has a contrast ratio of 17.74:1.
+- Primary Blue (`#2563EB`) on white has a contrast ratio of 5.17:1.
 
 ---
 

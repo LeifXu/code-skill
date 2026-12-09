@@ -14,7 +14,7 @@ State precedence (highest to lowest): **`disabled` > `loading` > `active` > `foc
 | **Loading** | `pointer-events: none`, content opacity `0.7`; spinner replaces icon/centers in Button, trails in Input, overlays Card/Page | `aria-busy="true"` + `aria-describedby` pointing to `sr-only` status text |
 | **Error** | Error border + error focus ring (`--color-error`), message positioned below input and cleared on valid input | `aria-invalid="true"`, `aria-describedby` linked to `role="alert"` message + icon (never rely on color alone) |
 
-**Contrast minimums (WCAG AA)**: normal text **4.5:1**, large text (≥18px or ≥14px bold) **3:1**, interactive UI boundaries and focus indicators **3:1**.
+**Contrast minimums (WCAG AA)**: normal text **4.5:1**, large text (at least 18pt regular or 14pt bold, equivalent to 24 or about 18.67 CSS px respectively) **3:1**, interactive UI boundaries and focus indicators **3:1**.
 
 **CSS variant pattern**: Set default component variables on the base class (`.btn { background: var(--btn-bg); }`) and override only variables on modifiers (`.btn-secondary`, `.btn-sm`, `.btn-lg`).
 

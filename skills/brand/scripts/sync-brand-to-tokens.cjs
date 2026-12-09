@@ -111,10 +111,6 @@ function adjustBrightness(hex, percent) {
  * Update design tokens JSON
  */
 function updateDesignTokens(tokens, colors) {
-  // Update brand name
-  const brandName = `ClaudeKit Marketing - ${colors.primary.name.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}`;
-  tokens.brand = brandName;
-
   // Update primitive colors with new names
   tokens.primitive = tokens.primitive || {};
   const primitiveColors = tokens.primitive.color || {};
@@ -224,24 +220,28 @@ function main() {
     return;
   }
 
+  if (!fs.existsSync(GENERATE_TOKENS_SCRIPT)) {
+    console.error(`❌ CSS generator not found: ${GENERATE_TOKENS_SCRIPT}`);
+    process.exitCode = 1;
+    return;
+  }
+
   // Write updated tokens
   fs.writeFileSync(tokensPath, JSON.stringify(tokens, null, 2));
   console.log(`✅ Updated: ${DESIGN_TOKENS_JSON}`);
 
   // Regenerate CSS
-  const generateScript = path.resolve(process.cwd(), GENERATE_TOKENS_SCRIPT);
-  if (fs.existsSync(generateScript)) {
-    try {
-      execFileSync('node', [generateScript, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS], {
-        cwd: process.cwd(),
-        stdio: 'inherit'
-      });
-      console.log(`✅ Regenerated: ${DESIGN_TOKENS_CSS}`);
-    } catch (e) {
-      console.error('⚠️  Failed to regenerate CSS:', e.message);
-    }
+  try {
+    execFileSync(process.execPath, [GENERATE_TOKENS_SCRIPT, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS], {
+      stdio: 'inherit'
+    });
+  } catch (e) {
+    console.error(`❌ Updated ${DESIGN_TOKENS_JSON}, failed to regenerate ${DESIGN_TOKENS_CSS}:`, e.message);
+    process.exitCode = 1;
+    return;
   }
 
+  console.log(`✅ Regenerated: ${DESIGN_TOKENS_CSS}`);
   console.log('\n✨ Brand sync complete!');
 }
 

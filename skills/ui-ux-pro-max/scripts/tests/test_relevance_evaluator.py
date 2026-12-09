@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Unit tests for metric math and relevance fixture validation."""
+"""Tests for metric math and fixture validation in the upstream relevance evaluator."""
 
 import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = next(parent for parent in Path(__file__).resolve().parents
-            if (parent / "scripts/evaluate-relevance.py").exists())
+SKILL_DIR = Path(__file__).resolve().parents[2]
+ROOT = next((
+    root for root in SKILL_DIR.parents
+    if root / "src/ui-ux-pro-max" == SKILL_DIR or (root / "scripts/evaluate-relevance.py").exists()
+), None)
+if ROOT is None:
+    raise unittest.SkipTest(
+        "Upstream-only relevance tests require scripts/evaluate-relevance.py "
+        "in the upstream checkout."
+    )
 MODULE_PATH = ROOT / "scripts/evaluate-relevance.py"
 SPEC = importlib.util.spec_from_file_location("evaluate_relevance", MODULE_PATH)
 evaluator = importlib.util.module_from_spec(SPEC)

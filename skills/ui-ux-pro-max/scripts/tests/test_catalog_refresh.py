@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline contract tests for deterministic upstream catalog refreshes."""
+"""Offline tests for the catalog refresh scripts maintained in the upstream repository."""
 
 import csv
 import json
@@ -10,12 +10,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
-REPO = next(
-    parent for parent in Path(__file__).resolve().parents
-    if all((parent / "scripts" / script).is_file() for script in (
-        "refresh-google-fonts.py", "refresh-icon-catalog.py",
-    ))
-)
+SKILL_DIR = Path(__file__).resolve().parents[2]
+REPO = next((
+    root for root in SKILL_DIR.parents
+    if root / "src/ui-ux-pro-max" == SKILL_DIR
+    or (root / "scripts/refresh-google-fonts.py").exists()
+    or (root / "scripts/refresh-icon-catalog.py").exists()
+), None)
+if REPO is None:
+    raise unittest.SkipTest(
+        "Upstream-only catalog tests require scripts/refresh-google-fonts.py "
+        "and scripts/refresh-icon-catalog.py in the upstream checkout."
+    )
 FIXTURES = Path(__file__).parent / "fixtures" / "catalogs"
 FONT_SCRIPT = REPO / "scripts" / "refresh-google-fonts.py"
 ICON_SCRIPT = REPO / "scripts" / "refresh-icon-catalog.py"
