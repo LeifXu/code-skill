@@ -1,6 +1,6 @@
 # 架构、包依赖与启动装配
 
-定义默认采用的 Gin + Go 后端项目分层、目录结构、依赖方向和启动装配方式。用户要求及项目既有布局优先；若项目已采用相近分层，新增代码落在对应层中，优先保持 `controller / service / storage / common` 边界清晰。
+默认的 Gin + Go 分层、目录、依赖方向和启动装配。项目已采用相近分层时，新增代码落在对应层，保持 `controller / service / storage / common` 边界清晰。本节「Go 包与依赖方向」是分层约束的唯一来源，其他文件引用而不重述。
 
 ## 默认选型与参考目录
 
@@ -43,7 +43,7 @@ internal/
 - 通过构造器显式列出依赖，初始化失败尽早返回；**禁止**用 `init()` 隐式建立数据库连接。Storage 构造器返回具体类型，Service 与 Controller 在消费处按用例定义接口：
 
 ```go
-func NewAccountService(accounts AccountReader) *accountService
+func NewAccountService(accounts AccountReader) *AccountService
 func NewAccountRouter(service accountcontroller.Service) *AccountRouter
 ```
 

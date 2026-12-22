@@ -9,28 +9,26 @@ metadata:
 
 # Design System
 
-Tokens follow three layers: primitive (raw values) → semantic (purpose aliases) → component (component-specific). Read only the reference matching the current task:
+`brand` decides identity values; this skill encodes them as tokens and reusable component rules; `ui-ux-pro-max` owns page layout, interaction and accessibility thresholds.
+
+- Existing project token names, formats and component APIs take precedence; change conventions only when asked.
+- For a single page or component bug, use existing tokens instead of generating a system.
+- Scope checks to the affected tokens or components. Preview changed states on the existing dev page; run builds or type checks only when the project or user requires them. Keep optional recommendations separate from defects.
+
+Read only the reference matching the task:
 
 | Topic | File |
 |-------|------|
-| Three-layer architecture, primitive scales, semantic & dark mode, component tokens | [token-architecture.md](references/token-architecture.md) |
-| Component variants, sizes, anatomy, interactive states & accessibility | [components-and-states.md](references/components-and-states.md) |
-| Tailwind v3/v4 theme mapping & channel variables | [tailwind-integration.md](references/tailwind-integration.md) |
+| Three layers, naming, primitive scales, semantic and dark mode, file layout | [token-architecture.md](references/token-architecture.md) |
+| Component variants, sizes, anatomy and state styling | [components-and-states.md](references/components-and-states.md) |
+| Tailwind v4 / v3 theme mapping | [tailwind-integration.md](references/tailwind-integration.md) |
 | Starter three-layer W3C DTCG JSON | [design-tokens-starter.json](templates/design-tokens-starter.json) |
 
 ## Scripts
 
-When `node` is available in `PATH`, run from the project root (`ds_dir="$HOME/.agents/skills/design-system"`):
+Require `node` in `PATH`; if absent, author token files directly and do not alter the environment. Run from the project root (`ds_dir="$HOME/.agents/skills/design-system"`):
 
 ```bash
-node "$ds_dir/scripts/generate-tokens.cjs" --config tokens.json -o tokens.css   # JSON config → CSS (--format tailwind for Tailwind)
-node "$ds_dir/scripts/validate-tokens.cjs" --dir src/                           # report hardcoded values
+node "$ds_dir/scripts/generate-tokens.cjs" --config tokens.json -o tokens.css  # DTCG JSON → CSS; --format tailwind prints a v3 colors map
+node "$ds_dir/scripts/validate-tokens.cjs" --dir src/                          # report hardcoded colors/sizes; --fix only suggests
 ```
-
-If `node` is unavailable, inspect and author token files directly; do not install Node or modify the environment.
-
-## Scope & Validation
-
-Brand supplies established identity; this skill encodes it in tokens and component rules. Read existing project guidance directly; for a single page or component bug, use existing tokens rather than generating a new design system. Presentation creation is outside this skill.
-
-Preserve project token conventions unless changing them is requested. Scope checks to affected tokens or components rather than scanning the entire source tree without cause. Preview affected visual states on the existing development page when available; run builds or type checks only when required by the pipeline, project or user. Keep optional recommendations distinct from defects.

@@ -19,6 +19,10 @@ const (
 	RequestIDHeader = "X-Request-Id"
 )
 
+// requestIDContextKey is an unexported key type so context values set here
+// cannot collide with keys from other packages.
+type requestIDContextKey struct{}
+
 // InitLogger creates a zap logger.
 func InitLogger(appName, level, format string) (*zap.Logger, error) {
 	cfg := zap.NewProductionConfig()
@@ -35,12 +39,12 @@ func InitLogger(appName, level, format string) (*zap.Logger, error) {
 
 // WithRequestID stores request id in context.
 func WithRequestID(ctx context.Context, requestID string) context.Context {
-	return context.WithValue(ctx, RequestIDKey, requestID)
+	return context.WithValue(ctx, requestIDContextKey{}, requestID)
 }
 
 // RequestIDFromContext extracts request id from context.
 func RequestIDFromContext(ctx context.Context) string {
-	value, _ := ctx.Value(RequestIDKey).(string)
+	value, _ := ctx.Value(requestIDContextKey{}).(string)
 	return value
 }
 

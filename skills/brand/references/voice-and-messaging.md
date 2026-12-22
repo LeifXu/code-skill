@@ -1,32 +1,27 @@
-# Voice & Messaging Framework
+# Voice & Messaging
 
-Follow established project brand guidelines first. Use this reference when defining brand voice, writing or reviewing branded copy, or structuring product/marketing messaging.
+## Voice & Tone
 
-## Brand Voice & Tone
-
-- **Voice** is the brand's consistent personality across channels; **tone** adapts that personality to the user's situation (e.g., celebratory for a milestone, calm and empathetic for an error or support reply).
-- **Dimensions**: Locate the brand on four spectrums: *Formal ↔ Casual*, *Simple ↔ Technical*, *Serious ↔ Playful*, and *Reserved ↔ Expressive*.
-- **Personality & Voice Chart**: Define 3–5 paired traits (*"We are X, not Y"*, e.g., *Confident, not arrogant*; *Direct, not abrupt*) with concrete **Do / Don't** phrasing examples and any **prohibited terms** (hype words, competitor-generic claims, unverified superlatives).
-- **Context Shifts**: Document how tone shifts across surfaces (marketing headlines, product UI microcopy, onboarding, error states, support, legal/compliance) without breaking character.
-- **Voice Check**: Does this sound unmistakably like this brand? Would a competitor say the exact same sentence? Does it respect the audience's context and domain literacy?
+- **Voice** is the constant personality; **tone** adapts it to the situation (celebratory for a milestone, calm and empathetic for an error or support reply).
+- **Position** the brand on four spectrums: Formal ↔ Casual, Simple ↔ Technical, Serious ↔ Playful, Reserved ↔ Expressive.
+- **Voice chart**: 3–5 paired traits ("Confident, not arrogant"; "Direct, not abrupt") with Do / Don't examples and a prohibited-terms list (hype words, generic category claims, unverified superlatives).
+- **Context shifts**: document tone for marketing headlines, UI microcopy, onboarding, errors, support and legal without breaking character.
+- **Voice check**: unmistakably this brand? Could a competitor say the same sentence? Right for the audience's context and domain literacy?
 
 ## Messaging Hierarchy
 
-Build messaging top-down so headlines, landing pages, and sales/product copy draw from one source of truth:
+Build top-down so every headline and page draws from one source:
 
-1. **Mission** (*Why we exist*): `We [action] for [audience] by [method] so they can [outcome].`
-2. **Vision** (*Where we are going*): `A world where [desired change/future state].`
-3. **Value Proposition** (*What we offer & why it wins*): `For [target audience] who [need/problem], [Brand] is a [category] that [key benefit]. Unlike [alternatives], we [concrete differentiator].`
-4. **Positioning Statement**: `[Brand] is the [category] for [audience] who want [outcome] because [credible proof].`
-5. **Message Architecture**:
-   - **Primary message**: One plain-language sentence capturing core value.
-   - **Supporting pillars (3–5)**: Map each pillar to *Audience Pain/Need → Key Benefit → Verifiable Proof Point → Actionable CTA*.
-   - **Pitches**: Maintain aligned **10-second** (hook), **30-second** (problem + solution + differentiator), and **60-second** (full pitch with proof points) variants.
+1. **Mission**: `We [action] for [audience] by [method] so they can [outcome].`
+2. **Vision**: `A world where [future state].`
+3. **Value proposition**: `For [audience] who [need], [Brand] is a [category] that [key benefit]. Unlike [alternatives], we [differentiator].`
+4. **Positioning**: `[Brand] is the [category] for [audience] who want [outcome] because [proof].`
+5. **Message architecture**: one plain-language primary message; 3–5 pillars, each mapped *pain/need → benefit → verifiable proof → CTA*; aligned 10s (hook), 30s (problem + solution + differentiator) and 60s (full pitch with proof) versions.
 
-## Messaging Quality Checks
+## Quality Checks
 
-1. **Clear**: Free of filler jargon; understandable on first read.
-2. **Differentiated**: Specific to this product rather than interchangeable template copy.
-3. **Credible**: Every claim is backed by verifiable facts, metrics, or product behavior.
-4. **Audience-fit**: Speaks to concrete user outcomes rather than internal implementation features.
-5. **Consistent**: Terminology, capitalization, and product naming match across all touchpoints.
+- **Clear**: understood on first read; no filler jargon.
+- **Differentiated**: specific to this product, not template copy.
+- **Credible**: every claim backed by facts, metrics or actual product behavior.
+- **Audience-fit**: user outcomes over internal features.
+- **Consistent**: terminology, capitalization and product names match across touchpoints.

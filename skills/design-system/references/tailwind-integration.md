@@ -1,55 +1,48 @@
 # Tailwind Integration
 
-Check the project's installed Tailwind version and existing theme setup first:
+Check the installed Tailwind version and existing theme setup first; keep a working setup unless migration is requested. In either version, every semantic variable the theme references must be defined in `:root`.
 
-- **Tailwind v4 (CSS-first)**: Import via `@import "tailwindcss";` and expose utility-generating design tokens in `@theme { ... }` (see [Tailwind v4 theme variables](https://tailwindcss.com/docs/theme)).
-- **Tailwind v3 (v3.3+ TypeScript config)**: Define CSS variables under `@layer base` and map them in `tailwind.config.ts` with `darkMode: ['class']`. Keep existing compatibility setups intact unless migration is requested.
+## Tailwind v4 (CSS-first)
 
-## Channel Variables & Opacity Modifiers (v3 / shadcn Pattern)
-
-Store bare color channels (e.g., space-separated HSL) so Tailwind opacity modifiers (`bg-primary/50`, `text-primary/80`) compose cleanly:
+Keep semantic variables as full color values and expose them through `@theme inline`, so utilities resolve the live variable and `.dark` overrides apply. Opacity modifiers (`bg-primary/50`) work on any color format.
 
 ```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 220 14% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 217 91% 60%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 30%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-  }
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.03 265);
+  --primary: oklch(0.55 0.22 263);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 265);
+  --ring: var(--primary);
+  --radius: 0.5rem;
+}
+.dark {
+  --background: oklch(0.15 0.02 265);
+  --foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.03 265);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 ```
 
-## Mapping Tokens in `tailwind.config.ts`
+Tokens that only need utilities and never change by theme (durations, z-index, fixed spacing) go directly in `@theme { ... }`.
+
+## Tailwind v3 (`tailwind.config.ts`)
+
+Store bare channels (`--primary: 217 91% 60%;`) under `@layer base` so opacity modifiers compose, and wrap them in the config:
 
 ```ts
 import type { Config } from 'tailwindcss'
@@ -63,21 +56,13 @@ export default {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
-        secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
-        muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
-        accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
-        destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
-        card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
         border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
       },
-      spacing: { section: 'var(--spacing-section)', component: 'var(--spacing-component)' },
       borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' },
-      transitionDuration: { fast: '150ms', normal: '200ms', slow: '300ms' },
     },
   },
 } satisfies Config
 ```
 
-This variable naming and HSL convention aligns directly with `shadcn/ui` (`npx shadcn@latest init/add`) and supports toggling `.dark` on `document.documentElement` (seeded from `prefers-color-scheme: dark` when no user preference is saved).
+Repeat the `{ DEFAULT, foreground }` pair for each semantic intent in [token-architecture.md](token-architecture.md#semantic-tokens--dark-mode). Both patterns match `shadcn/ui` naming. Toggle `.dark` on `document.documentElement`, seeded from `prefers-color-scheme` when no saved preference exists.

@@ -11,15 +11,16 @@ Starting values for each pass. When the project already has a good system, keep 
 - Between groups, like a label and its list or two cards: 12 to 24
 - Between sections: 32 to 64, landing sections 80 to 128
 - Row heights: 32 compact, 36 default, 40 to 44 touch
+- Panel padding: compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32
 - Hero: 96 to 128 from the navigation to the headline on desktop, 48 to 64 on mobile
 
 ## App layout
 
-- Sidebar 240 to 280 wide, content fluid with page padding 24 to 32, capped around 1440 to 1600.
+- Sidebar 240 to 280 wide, content fluid, capped around 1440 to 1600.
 - Top bar or page header 56 to 64 tall.
 - Navigation rows 32 to 36, gap 2 to 4, section labels 24 above and 8 below.
-- Stat cards in a row share one height, usually 3 or 4 compact cards per row on desktop, numbers only.
-- The main chart spans at least two thirds of the content width and is 280 to 360 tall. A second data block next to it is a list or table, narrower, not another chart.
+- Stat cards in a row share one height, usually 3 or 4 per row on desktop.
+- The main chart spans at least two thirds of the content width and is 280 to 360 tall.
 
 ## Neutral ramps
 
@@ -33,7 +34,7 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Page background | #141415 | #161513 | #0b0d14 |
 | Card | #19191b | #1c1a18 | #11141c |
 | Raised, like an active row or input | #232325 | #262421 | #1a1e28 |
-| Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
+| Hairline | primary text at 6–10% | primary text at 6–10% | primary text at 6–10% |
 | Primary text | #ededed | #efe9de | #eef0f5 |
 | Secondary text | #a1a1a6 | #aaa398 | #a3a9b8 |
 | Muted text and icons | #85858b | #8a847a | #7a8296 |
@@ -45,7 +46,7 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Page background | #fafafa | #f7f4ee | #f5f7fa |
 | Card | #ffffff | #fdfbf7 | #ffffff |
 | Raised, like an active row or input | #f4f4f5 | #efe9df | #eceff4 |
-| Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
+| Hairline | primary text at 6–10% | primary text at 6–10% | primary text at 6–10% |
 | Primary text | #171717 | #1f1b16 | #111827 |
 | Secondary text | #525252 | #5e554a | #4b5565 |
 | Muted text and icons | #737373 | #7b7266 | #6b7487 |
@@ -56,17 +57,16 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 
 ## Accent
 
-- Keep a real brand color. A violet to blue or any other hue to hue glow gradient is slop, not a brand color, unless the user says otherwise.
-- Without a brand color, take it from the world. Warm worlds suit amber, coral or ember orange. Cool worlds suit cobalt, teal or a clear sky blue. Natural worlds suit moss or sage. Avoid the purple to blue family unless the brand really is purple.
-- Text on the accent reaches 4.5 to 1 contrast. Darken the accent or use dark text when it does not.
+- A violet to blue or other hue to hue glow gradient is slop, not a brand color, unless the user says otherwise.
+- From the world: warm worlds suit amber, coral or ember orange. Cool worlds suit cobalt, teal or a clear sky blue. Natural worlds suit moss or sage. Avoid the purple to blue family unless the brand really is purple.
+- Text on the accent reaches 4.5 to 1; darken the accent or use dark text when it does not. Accent used as text on a light surface needs the same contrast, so use a darker shade there.
 - The accent covers a few percent of the screen, like the primary action, the selection and one key figure.
 
 ## Buttons
 
 - Hero buttons 44 to 48 tall, navigation buttons 32 to 36, padding 16 to 20 on the sides.
-- Primary on dark: an off white from the ramp with dark text, or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
+- Primary on dark: an off white from the ramp with dark text, often more deliberate than a colored button, leaving the accent for the selection or a key figure; or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
 - Secondary: the raised surface with a hairline, primary text.
-- A soft top highlight like `inset 0 1px 0 rgba(255,255,255,0.12)` on dark buttons gives depth without a glow.
 
 ## Type families
 
@@ -115,7 +115,7 @@ lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 
 
 ## Depth
 
-- Dark: surface steps plus a hairline. An active row can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight.
+- Dark: an active row or dark button can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight.
 - Light: `0 1px 2px rgba(0,0,0,0.05)` for small things, `0 8px 24px rgba(0,0,0,0.06)` for floating ones.
 
 ## Motion
@@ -130,7 +130,6 @@ One easing curve for everything, `cubic-bezier(0.22, 1, 0.36, 1)`.
 | Stagger between items | 40 to 60ms, at most six items |
 
 - Rise distance on enter: 6 to 12px. Press scale: 0.97 to 0.98.
-- Transition color, background, border, opacity and transform only.
 
 ---
 

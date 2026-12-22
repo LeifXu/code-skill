@@ -17,10 +17,12 @@ func TestLayerImports(t *testing.T) {
 	if err != nil {
 		t.Fatalf("resolve module path: %v", err)
 	}
-	app := strings.TrimSpace(string(modulePath)) + "/internal/"
+	module := strings.TrimSpace(string(modulePath))
+	app := module + "/internal/"
 	rules := map[string][]string{
-		"controller": {app + "storage", app + "model", "gorm.io/gorm", "database/sql"},
+		"controller": {app + "storage", app + "model", module + "/global", "gorm.io/gorm", "database/sql"},
 		"service":    {app + "storage", app + "model", app + "controller", "github.com/gin-gonic/gin", "gorm.io/gorm", "database/sql"},
+		"storage":    {app + "dto", app + "controller", "github.com/gin-gonic/gin"},
 	}
 	for layer, forbidden := range rules {
 		err := filepath.WalkDir(layer, func(path string, d fs.DirEntry, err error) error {

@@ -1,31 +1,31 @@
-# Component Specifications, States & Variants
+# Component Specifications & States
 
-Preserve existing project component APIs and conventions first. Use the specifications below when defining new reusable components or auditing token/state coverage.
+Maps accessibility and state requirements onto tokens and CSS for new reusable components or coverage audits.
 
-## Interactive States & Accessibility
+## State Styling
 
-State precedence (highest to lowest): **`disabled` > `loading` > `active` > `focus` > `hover` > `default`**.
+Precedence, highest first: `disabled` > `loading` > `active` > `focus` > `hover` > `default`.
 
-| State | Visual & CSS Contract | Accessibility Contract |
-|-------|-----------------------|------------------------|
-| **Hover / Active** | Subtle color/surface step (`150ms ease-in-out`); transitions name explicit properties (`color, background-color, border-color, box-shadow`), avoiding `transition: all` | Pointer cursor on interactive controls |
-| **Focus** | `:focus-visible` ring: `2px` width + `2px` background offset (`--ring-color`); use `:focus-within` on composite input wrappers | Visible keyboard focus with **≥ 3:1** contrast |
-| **Disabled** | `opacity: 0.5`, `pointer-events: none`, `cursor: not-allowed`, muted surface/text | Native `disabled` on form controls; `aria-disabled="true"` on custom elements |
-| **Loading** | `pointer-events: none`, content opacity `0.7`; spinner replaces icon/centers in Button, trails in Input, overlays Card/Page | `aria-busy="true"` + `aria-describedby` pointing to `sr-only` status text |
-| **Error** | Error border + error focus ring (`--color-error`), message positioned below input and cleared on valid input | `aria-invalid="true"`, `aria-describedby` linked to `role="alert"` message + icon (never rely on color alone) |
+| State | CSS contract | Semantics |
+|-------|--------------|-----------|
+| Hover / active | One surface step via `-hover` / `-active` tokens; transition named properties (`color, background-color, border-color, box-shadow`) over `--duration-fast`, never `transition: all` | Pointer cursor |
+| Focus | `:focus-visible` ring `--ring-width` + `--ring-offset` in `--color-ring`; `:focus-within` on composite input wrappers | — |
+| Disabled | `opacity: var(--opacity-disabled)`, `pointer-events: none`, `cursor: not-allowed` | Native `disabled`; `aria-disabled="true"` on custom elements |
+| Loading | `pointer-events: none`, content opacity `0.7`; spinner replaces the Button icon, trails in Input, overlays Card/page | `aria-busy="true"` + screen-reader status text |
+| Error | `--color-error` border and ring; message below the field, cleared once valid | `aria-invalid="true"` + `aria-describedby` to the message; icon alongside color |
 
-**Contrast minimums (WCAG AA)**: normal text **4.5:1**, large text (at least 18pt regular or 14pt bold, equivalent to 24 or about 18.67 CSS px respectively) **3:1**, interactive UI boundaries and focus indicators **3:1**.
+**Variant pattern**: the base class reads component variables (`.btn { background: var(--btn-bg); }`); modifiers (`.btn-secondary`, `.btn-sm`) only reassign variables.
 
-**CSS variant pattern**: Set default component variables on the base class (`.btn { background: var(--btn-bg); }`) and override only variables on modifiers (`.btn-secondary`, `.btn-sm`, `.btn-lg`).
+## Core Components
 
-## Core Component Contracts
+| Component | Variants | Sizes & geometry | Anatomy & rules |
+|-----------|----------|------------------|-----------------|
+| Button | `default`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `sm` 32px h, 12×6 pad, 14px text, 16px icon · `default` 40px, 16×8, 14px, 18px · `lg` 48px, 24×12, 16px, 20px · `icon` 40×40, 18px | Optional leading/trailing icon + label |
+| Input | `default`, `textarea`, `select`, `checkbox`, `radio`, `switch` | `sm` 32px h, 12×8 pad, 14px · `default` 40px, 12×8, 14px · `lg` 48px, 16×12, 16px | Label above → `[icon] value [action]` → helper or error below |
+| Card | `default` (sm shadow + border), `elevated` (lg shadow), `outline` (border), `interactive` (sm→md shadow) | Header `24px 24px 0`, content `24px`, footer `0 24px 24px`, gap `16px` | Header (title + description) / content / footer actions |
+| Badge | `default`, `secondary`, `outline`, `error`, `success`, `warning` | `sm` 20px h, 8×4 pad, 11px · `default` 24px, 10×4, 12px · `lg` 28px, 12×6, 14px | Pill or small radius; warning uses dark text on yellow |
+| Alert | `default` (info), `error`, `success`, `warning` | `16px` padding, `lg` radius, semantic border + tinted surface | Status icon + title + description + optional dismiss |
+| Dialog | Modal, backdrop `rgb(0 0 0 / 0.5)` | Max width `sm` 384, `default` 512, `lg` 640, `xl` 768px; mobile `calc(100% - 32px)` | Header + close / scrollable content / right-aligned footer `[Cancel] [Confirm]` |
+| Table | Rows `default`, `hover` (muted), `selected` (primary/10%), `striped` | Cells `12px 16px`; rows 40 compact / 48 default / 56px comfortable | Text left; numbers (`tabular-nums`) and actions right; status badges centered |
 
-| Component | Variants | Sizes & Geometry | Key Anatomy & Rules |
-|-----------|----------|------------------|---------------------|
-| **Button** | `default` (primary), `secondary`, `outline`, `ghost`, `link`, `destructive` | `sm`: 32px h, 12×6 pad, 14px text, 16px icon<br>`default`: 40px h, 16×8 pad, 14px text, 18px icon<br>`lg`: 48px h, 24×12 pad, 16px text, 20px icon<br>`icon`: 40×40px, 18px icon | Optional leading/trailing icon + label |
-| **Input** | `default`, `textarea`, `select`, `checkbox`, `radio`, `switch` | `sm`: 32px h (`8px 12px` pad, 14px)<br>`default`: 40px h (`8px 12px` pad, 14px)<br>`lg`: 48px h (`12px 16px` pad, 16px) | Optional label above → `[leading icon] value [trailing action]` → helper or error text below |
-| **Card** | `default` (sm shadow + 1px border), `elevated` (lg shadow), `outline` (1px border), `interactive` (`sm→md` shadow) | Header `24px 24px 0`, content `24px`, footer `0 24px 24px`, internal gap `16px` | Header (title + description) / Content / Footer (actions) |
-| **Badge** | `default`, `secondary`, `outline`, `destructive`, `success`, `warning` | `sm`: 20px h (`4×8` pad, 11px)<br>`default`: 24px h (`4×10` pad, 12px)<br>`lg`: 28px h (`6×12` pad, 14px) | Pill or small radius; warning uses dark text on yellow for contrast |
-| **Alert** | `default` (info), `destructive`, `success`, `warning` | `16px` padding, `lg` radius, 1px semantic border + subtle tinted surface | Leading status icon + title + description + optional dismiss `[×]` |
-| **Dialog** | Modal with `rgb(0 0 0 / 0.5)` backdrop | Max-width: `sm` 384px, `default` 512px, `lg` 640px, `xl` 768px, mobile `calc(100% - 32px)` | Header + `[×]` / scrollable Content / right-aligned Footer (`[Cancel] [Confirm]`) |
-| **Table** | Row states: `default`, `hover` (muted), `selected` (`primary/10%`), `striped` | Cell/header pad `12px 16px`; row height `40px` compact, `48px` default, `56px` comfortable | Align **Left** for text, **Right** for numbers (`tabular-nums`) and actions, **Center** for badges/status |
+Padding is written horizontal×vertical.

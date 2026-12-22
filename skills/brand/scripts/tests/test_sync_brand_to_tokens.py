@@ -60,7 +60,9 @@ def test_sync_parses_bundled_starter_template(tmp_path, token_file, brand):
     assert primitive["primary"]["500"]["$value"] == "#2563EB"
     assert primitive["secondary"]["500"]["$value"] == "#8B5CF6"
     assert primitive["accent"]["500"]["$value"] == "#10B981"
-    assert "--color-primary: #2563EB;" in token_file.with_suffix(".css").read_text()
+    css = token_file.with_suffix(".css").read_text()
+    assert "--primitive-color-primary-500: #2563EB;" in css
+    assert "--color-primary: var(--primitive-color-primary-500);" in css
     if brand is None:
         assert "brand" not in tokens
     else:
@@ -91,3 +93,39 @@ def test_css_write_failure_reports_partial_sync(tmp_path, token_file):
     assert "design-tokens.json" in result.stdout
     assert "Brand sync complete" not in result.stdout
     assert json.loads(token_file.read_text())["primitive"]["color"]["primary"]["500"]["$value"] == "#2563EB"
+
+
+def test_status_colors_come_from_semantic_table(tmp_path, token_file):
+    result = run_sync(tmp_path)
+    assert result.returncode == 0, result.stderr + result.stdout
+
+    tokens = json.loads(token_file.read_text())
+    primitive = tokens["primitive"]["color"]
+    sem = tokens["semantic"]["color"]
+    expected = {"success": "#22C55E", "warning": "#F59E0B", "error": "#EF4444", "info": "#3B82F6"}
+    for role, hex_value in expected.items():
+        assert primitive[role]["500"]["$value"] == hex_value
+        assert sem[role]["$value"] == f"{{primitive.color.{role}.500}}"
+    assert "--color-error: var(--primitive-color-error-500);" in token_file.with_suffix(".css").read_text()
+
+
+def test_missing_status_and_role_keep_existing_tokens(tmp_path, token_file):
+    guidelines = tmp_path / "docs" / "brand-guidelines.md"
+    content = guidelines.read_text()
+    start = content.index("### Secondary Colors")
+    end = content.index("### Accessibility")
+    # Drop the Secondary (incl. accent swatch), Neutral and Semantic tables.
+    guidelines.write_text(content[:start] + content[end:])
+    content = guidelines.read_text().replace("| Secondary Color | #8B5CF6 |\n", "")
+    guidelines.write_text(content)
+    before = json.loads(token_file.read_text())["semantic"]["color"]
+
+    result = run_sync(tmp_path)
+    assert result.returncode == 0, result.stderr + result.stdout
+
+    sem = json.loads(token_file.read_text())["semantic"]["color"]
+    assert sem["primary"]["$value"] == "{primitive.color.primary.500}"
+    assert sem["secondary"] == before["secondary"]
+    assert sem["destructive"] == before["destructive"]
+    assert sem["error"] == before["error"]
+    assert "accent" not in sem

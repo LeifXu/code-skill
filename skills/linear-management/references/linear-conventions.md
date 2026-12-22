@@ -10,13 +10,14 @@
 ## Assignee
 
 - 新建任务及子任务默认分配给当前 Linear 授权用户；用户指定其他负责人或要求不分配时，以用户指令为准。
+- 更新已有任务时保留原负责人，除非用户明确要求修改。
 - 通过 MCP 确定用户身份；无法确认时报告限制，不擅自分配。
 
 ## Labels
 
 遵循实际标签组的互斥规则。
 
-- Type（原则上必填）：Bug、Feature、Improvement、Refactor、Research、Maintenance、Documentation
+- Type（必填，单选）：Bug、Feature、Improvement、Refactor、Research、Maintenance、Documentation
 - Area（推荐填写）：Frontend、Backend、Database、Infrastructure、Integration、Business
 - Concern（按需填写）：Security、Performance、Reliability、Tech Debt
 

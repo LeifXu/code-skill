@@ -31,9 +31,7 @@ If no actionable problem is found, say so; do not manufacture refinement suggest
 
 ## Validation
 
-Prefer the existing development page and hot reload. Validate affected appearance with screenshots, DOM or computed styles and check relevant interactions when behavior changed.
-Do not run compilation, a production build, type checks or a full test suite as routine visual validation. Use them only for a relevant pipeline/type/runtime concern, explicit request or applicable project requirement. A successful build does not prove the screen looks correct.
-Use as many preview checks as necessary to resolve the actual change, avoiding repeated unchanged renders. If rendering is unavailable, state the visual validation gap rather than substituting build success. Do not install dependencies or restart services solely for an assumed workflow.
+Validate affected appearance on the existing dev page with hot reload, using screenshots, DOM or computed styles, and check interactions whose behavior changed. Render as often as the change needs, but not repeatedly when nothing changed. A build, type check or test suite does not prove the screen looks right: run one only for a pipeline, type or runtime concern, an explicit request or a project requirement. If rendering is unavailable, report the visual validation gap. Do not install dependencies or restart services for an assumed workflow.
 
 ## Local polish
 

@@ -22,6 +22,8 @@ const GENERATE_TOKENS_SCRIPT = path.resolve(__dirname, '../../design-system/scri
 /**
  * Extract color info from brand guidelines markdown
  */
+const STATUS_ROLES = ['success', 'warning', 'error', 'info'];
+
 function extractColorsFromMarkdown(content) {
   const colors = {
     primary: { name: 'primary', shades: {} },
@@ -70,6 +72,17 @@ function extractColorsFromMarkdown(content) {
         colors.accent.base = `#${m[2]}`;
         break;
       }
+    }
+  }
+
+  // 4) Status colors come only from the "### Semantic Colors" table, keyed by
+  //    row label; they are never derived from brand colors.
+  colors.status = {};
+  const semanticSection = content.match(/### Semantic Colors[\s\S]*?(?=\n#{2,3} |$)/i);
+  if (semanticSection) {
+    for (const m of semanticSection[0].matchAll(rowRe)) {
+      const role = m[1].trim().toLowerCase();
+      if (STATUS_ROLES.includes(role)) colors.status[role] = `#${m[2]}`;
     }
   }
 
@@ -131,41 +144,37 @@ function updateDesignTokens(tokens, colors) {
     primitiveColors[c.name] = generateColorScale(c.base, c.dark, c.light);
   }
 
+  for (const [role, hex] of Object.entries(colors.status)) {
+    primitiveColors[role] = generateColorScale(hex);
+  }
+
   tokens.primitive.color = primitiveColors;
 
   // Update ALL semantic color references
   if (tokens.semantic?.color) {
     const sem = tokens.semantic.color;
-    const p = colors.primary.name;
-    const s = colors.secondary.name;
-    const a = colors.accent.name;
+    const ref = (role, shade) => ({ "$value": `{primitive.color.${role}.${shade}}`, "$type": "color" });
+    const variants = {
+      primary: { '': 500, hover: 600, active: 700, light: 400, lighter: 100, dark: 600 },
+      secondary: { '': 500, hover: 600, light: 300, dark: 600 },
+      accent: { '': 500, hover: 600, light: 300 },
+    };
 
-    // Primary variants
-    sem.primary = { "$value": `{primitive.color.${p}.500}`, "$type": "color" };
-    sem['primary-hover'] = { "$value": `{primitive.color.${p}.600}`, "$type": "color" };
-    sem['primary-active'] = { "$value": `{primitive.color.${p}.700}`, "$type": "color" };
-    sem['primary-light'] = { "$value": `{primitive.color.${p}.400}`, "$type": "color" };
-    sem['primary-lighter'] = { "$value": `{primitive.color.${p}.100}`, "$type": "color" };
-    sem['primary-dark'] = { "$value": `{primitive.color.${p}.600}`, "$type": "color" };
+    // Brand roles: rewrite only roles whose scale was generated above, so no
+    // reference points at a missing primitive.
+    for (const [role, shades] of Object.entries(variants)) {
+      if (!colors[role].base) continue;
+      for (const [suffix, shade] of Object.entries(shades)) {
+        sem[suffix ? `${role}-${suffix}` : role] = ref(colors[role].name, shade);
+      }
+    }
 
-    // Secondary variants
-    sem.secondary = { "$value": `{primitive.color.${s}.500}`, "$type": "color" };
-    sem['secondary-hover'] = { "$value": `{primitive.color.${s}.600}`, "$type": "color" };
-    sem['secondary-light'] = { "$value": `{primitive.color.${s}.300}`, "$type": "color" };
-    sem['secondary-dark'] = { "$value": `{primitive.color.${s}.600}`, "$type": "color" };
-
-    // Accent variants
-    sem.accent = { "$value": `{primitive.color.${a}.500}`, "$type": "color" };
-    sem['accent-hover'] = { "$value": `{primitive.color.${a}.600}`, "$type": "color" };
-    sem['accent-light'] = { "$value": `{primitive.color.${a}.300}`, "$type": "color" };
-
-    // Status colors (use accent for success, primary for error/info)
-    sem.success = { "$value": `{primitive.color.${a}.500}`, "$type": "color" };
-    sem['success-light'] = { "$value": `{primitive.color.${a}.300}`, "$type": "color" };
-    sem.error = { "$value": `{primitive.color.${p}.500}`, "$type": "color" };
-    sem['error-light'] = { "$value": `{primitive.color.${p}.300}`, "$type": "color" };
-    sem.info = { "$value": `{primitive.color.${s}.500}`, "$type": "color" };
-    sem['info-light'] = { "$value": `{primitive.color.${s}.300}`, "$type": "color" };
+    // Status roles: only those listed in the guidelines' Semantic table; any
+    // other status token keeps its existing value.
+    for (const role of Object.keys(colors.status)) {
+      sem[role] = ref(role, 500);
+      sem[`${role}-light`] = ref(role, 300);
+    }
   }
 
   // Update component references (button uses primary color with opacity)
@@ -201,7 +210,9 @@ function main() {
   console.log('📊 Extracted colors:');
   console.log(`   Primary: ${colors.primary.name} (${colors.primary.base})`);
   console.log(`   Secondary: ${colors.secondary.name} (${colors.secondary.base})`);
-  console.log(`   Accent: ${colors.accent.name} (${colors.accent.base})\n`);
+  console.log(`   Accent: ${colors.accent.name} (${colors.accent.base})`);
+  const status = Object.entries(colors.status).map(([role, hex]) => `${role} ${hex}`).join(', ');
+  console.log(`   Status: ${status || 'none in Semantic Colors; existing tokens kept'}\n`);
 
   // Read existing tokens
   const tokensPath = path.resolve(process.cwd(), DESIGN_TOKENS_JSON);

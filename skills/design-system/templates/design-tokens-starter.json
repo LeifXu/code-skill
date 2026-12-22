@@ -94,6 +94,8 @@
       "muted-foreground": { "$value": "{primitive.color.gray.500}", "$type": "color" },
       "destructive": { "$value": "{primitive.color.red.600}", "$type": "color" },
       "destructive-foreground": { "$value": "{primitive.color.white}", "$type": "color" },
+      "error": { "$value": "{primitive.color.red.600}", "$type": "color" },
+      "error-foreground": { "$value": "{primitive.color.white}", "$type": "color" },
       "border": { "$value": "{primitive.color.gray.200}", "$type": "color" },
       "ring": { "$value": "{primitive.color.blue.500}", "$type": "color" }
     },
@@ -121,7 +123,7 @@
       "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" }
     },
     "card": {
-      "bg": { "$value": "{primitive.color.white}", "$type": "color" },
+      "bg": { "$value": "{semantic.color.background}", "$type": "color" },
       "border": { "$value": "{semantic.color.border}", "$type": "color" },
       "shadow": { "$value": "{primitive.shadow.default}", "$type": "shadow" },
       "padding": { "$value": "{primitive.spacing.6}", "$type": "dimension" },

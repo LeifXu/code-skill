@@ -17,7 +17,7 @@ The [UI guidelines by topic](references/ui-guidelines.md) cover:
 | Input, feedback or assistive technology | Accessibility, Touch & Interaction, Forms & Feedback, Navigation Patterns |
 | Visual hierarchy or layout | Style Selection, Layout & Responsive, Typography & Color |
 | Rendering, movement or visualization | Performance, Animation, Charts & Data |
-| Native app details or a broader review | Common Rules for Professional UI (app), Pre-Delivery Checklist |
+| Icons or a broader review | Icons, Pre-Delivery Checklist |
 
 Read the relevant headings for the supported platform. A full UI review may use all applicable sections. For a local change, follow its impact into related states, such as keyboard focus in a restyled menu or contrast on a new button background.
 

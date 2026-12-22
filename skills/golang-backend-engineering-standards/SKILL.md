@@ -5,11 +5,11 @@ description: 设计、实现、重构、测试或评审 Go 后端服务时，查
 
 # Go/Gin 后端工程规范
 
-**MUST** 在适用范围内遵守。**DEFAULT** 用于新项目或新实现，允许有依据的项目差异。**OPT-IN** 仅在项目明确采用时生效。用户要求及项目既有目录、组件、对外契约优先，已读条款直接复用。
+**MUST** 在适用范围内遵守。**DEFAULT** 用于新项目或新实现，允许有依据的项目差异。**OPT-IN** 仅在项目明确采用时生效。用户要求及项目既有目录、组件、对外契约优先。
 
-查询 Go 符号时优先用 `gopls` CLI（`definition`、`references`、`implementation`），文件诊断用 `gopls check`。若 `gopls` 不在 `PATH` 中，使用 `~/go/bin/gopls`。
+**MUST** Go 版本以项目为准：沿用 `go.mod` 的 `go` 与 `toolchain` 声明及 CI、部署实际使用的版本，语法与标准库特性不超出该版本，升级须明确授权。**DEFAULT** 仅当项目尚无版本声明时，选用当前最新且依赖支持的 Go 稳定版。
 
-按项目配置用 `golangci-lint run` 检查受影响的包，默认不自动修复。若命令不在 `PATH` 中，使用 `~/go/bin/golangci-lint`。
+查询 Go 符号优先用 `gopls` CLI（`definition`、`references`、`implementation`），文件诊断用 `gopls check`；按项目配置用 `golangci-lint run` 检查受影响的包，默认不自动修复。两者不在 `PATH` 中时使用 `~/go/bin/` 下的同名命令。
 
 | 当前任务 | 查阅 |
 | --- | --- |
@@ -25,4 +25,4 @@ description: 设计、实现、重构、测试或评审 Go 后端服务时，查
 
 ## 交付前自检
 
-架构或后端设计、复杂业务实现、跨层重构按范围核对：项目版本与 DEFAULT 偏离依据、分层职责与构造器装配、Context 首参与取消链、错误链包装与入口映射、关键写入 `RowsAffected`、事务边界与持久化业务拒绝、API 权威契约与兼容验证、默认执行的架构边界测试。纯文字设计交代实施约束与验证方案，不扩大任务授权。
+架构或后端设计、复杂业务实现、跨层重构按范围核对：DEFAULT 偏离依据、分层与构造器装配、Context 与错误链、关键写入 `RowsAffected`、事务边界与持久化业务拒绝、API 权威契约与兼容验证、架构边界测试。纯文字设计交代实施约束与验证方案，不扩大任务授权。

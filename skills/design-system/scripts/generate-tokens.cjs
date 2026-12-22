@@ -46,32 +46,36 @@ Options:
 }
 
 /**
- * Resolve token references like {primitive.color.blue.600}
- */
-function resolveReference(value, tokens) {
-  if (typeof value !== 'string' || !value.startsWith('{')) {
-    return value;
-  }
-
-  const path = value.slice(1, -1).split('.');
-  let result = tokens;
-
-  for (const key of path) {
-    result = result?.[key];
-  }
-
-  if (result?.$value) {
-    return resolveReference(result.$value, tokens);
-  }
-
-  return result || value;
-}
-
-/**
  * Convert token name to CSS variable name
  */
 function toCssVarName(path) {
   return '--' + path.join('-').replace(/\./g, '-');
+}
+
+/**
+ * Turn a reference like {semantic.color.primary} into var(--color-primary).
+ * Emitting var() instead of the resolved value keeps the alias chain live in
+ * CSS, so .dark semantic overrides reach component tokens.
+ */
+function resolveReference(value, tokens) {
+  if (typeof value !== 'string' || !/^\{[^{}]+\}$/.test(value)) {
+    return value;
+  }
+
+  const path = value.slice(1, -1).split('.');
+  let target = tokens;
+  for (const key of path) {
+    target = target?.[key];
+  }
+  if (target?.$value === undefined) {
+    throw new Error(`Unresolved token reference ${value}`);
+  }
+
+  // Primitives keep their layer prefix; semantic and component names drop it.
+  const [layer, ...rest] = path;
+  if (layer === 'primitive') return `var(${toCssVarName(path)})`;
+  if (layer === 'semantic' || layer === 'component') return `var(${toCssVarName(rest)})`;
+  throw new Error(`Reference ${value} must point into primitive, semantic or component`);
 }
 
 /**
@@ -185,10 +189,11 @@ function main() {
 
   // Generate output
   let output;
-  if (options.format === 'tailwind') {
-    output = generateTailwind(tokens);
-  } else {
-    output = generateCSS(tokens);
+  try {
+    output = options.format === 'tailwind' ? generateTailwind(tokens) : generateCSS(tokens);
+  } catch (err) {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
   }
 
   // Write output

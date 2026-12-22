@@ -4,11 +4,11 @@
 
 - **格式化**：统一使用 `gofmt`、`goimports` 并保持 LF 换行，不手工维护对齐细节。
 - **命名**：包名短、小写、无下划线；导出名与方法名表达业务语义和动作（如 `GetByAccountNo`、`CreatePayout`），接口以能力命名（如 `AccountReader`），避免 `CommonUtil`、`DoSomething`、`HandleData`。
-- **结构与抽象**：单文件围绕单一主题，相关类型与行为就近放置，避免超大 `service.go` 或 `controller.go`。优先具体类型，构造器返回具体类型，接口由消费方按用例最小化定义，不为假设扩展预先抽象多层接口，也不为简单查询引入纯同名拷贝的中间入参层。
+- **结构与抽象**：单文件围绕单一主题，相关类型与行为就近放置，避免超大 `service.go` 或 `controller.go`。优先具体类型，不为假设扩展预先抽象多层接口；接口归属见[启动装配](architecture-and-wiring.md#启动装配与外部基础设施)。
 
 ## Context 传播规则
 
-- 涉及 I/O 的公开方法均以 `ctx context.Context` 作为首个参数；禁止将 `context.Context` 存入结构体，禁止将业务入参塞进 `context`。
+- 涉及 I/O 的公开方法均以 `ctx context.Context` 作为首个参数；禁止将 `context.Context` 存入结构体，禁止将业务入参塞进 `context`。请求标识等横切值的 key 使用不导出的具名类型，不用字符串或内置类型。
 - HTTP 入口从请求取得 Context 透传给 Service、Storage 和外部 Client。已有上游 Context 时沿用它或其派生值，避免用 `context.Background()` 切断取消链。
 - 需要更短超时时从上游 Context 派生并及时调用取消函数释放资源；取消与超时按 [Go 错误链](errors-and-observability.md#go-错误链与入口映射)传递识别。
 

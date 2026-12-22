@@ -1,20 +1,18 @@
-# Asset Organization, Consistency & Approval
+# Asset Organization & Brand Compliance
 
-Follow the project's existing asset directory and workflow first. Use the conventions below only when establishing a new marketing/brand asset repository or running a requested brand compliance audit.
+## Asset Conventions (opt-in, for a new brand asset repository)
 
-## Asset Organization & Metadata (Opt-in Convention)
+- **Layout**: deliverables under `assets/{designs,banners,logos,videos,infographics,generated/YYYYMMDD}/`; keep `.psd`/`.fig` sources alongside or mirrored; move retired files to `archived/` instead of deleting; host videos >100MB externally. Optional Git-tracked registry under `.assets/{manifest.json,tags.json,versions/}`.
+- **Naming** (enforced by `validate-asset.cjs`): `{type}_{campaign}_{description}_{YYYYMMDD}_{variant}.{ext}`, lowercase kebab-case segments, `evergreen` for non-campaign assets, one file per variant, e.g. `logo_brand-refresh_horizontal-full_20260401_dark.svg`.
+- **Manifest entry**: `id`, `name`, `type`, `path`, `dimensions`, `fileSize`, `mimeType`, `status` (`draft | review | approved | archived`), `tags` (required `status`, `platform`, `content-type`; optional `format`, `source`), `version`, `approvedBy`, `approvedAt`.
 
-- **Directory Layout**: Separate raw deliverables under `assets/{designs,banners,logos,videos,infographics,generated/YYYYMMDD}/` (keep `.psd`/`.fig` sources alongside or mirrored, archive retired files to `archived/` rather than deleting, externalize videos >100MB) and optional Git-tracked registry metadata under `.assets/{manifest.json,tags.json,versions/}`.
-- **File Naming**: `{type}_{campaign}_{description}_{YYYYMMDD}_{variant}.{ext}` in lowercase/kebab-case (use `evergreen` when non-campaign; one file per variant, e.g., `logo_brand-refresh_horizontal-full_20260401_dark.svg`).
-- **Manifest & Tagging**: When `.assets/manifest.json` is used, record `id`, `name`, `type`, `path`, `dimensions`, `fileSize`, `mimeType`, `status` (`draft | review | approved | archived`), `tags` (require `status` + `platform` + `content-type`; optional `format`, `source`), `version`, and `approvedBy`/`approvedAt`.
+## Compliance Checklist
 
-## Brand Consistency & Asset Approval Checklist
+Thresholds live in the linked references; cite them only for violations.
 
-Scope reviews to the artifacts requested; report confirmed violations separately from optional polish.
-
-- **Logo**: Approved variant and colorway for background, clear space (`≥ 1×` mark height), minimum size met (`≥ 120px` full / `24px` icon digital), crisp vector/high-DPI source, zero distortion/effects.
-- **Color**: Approved palette only, ~60/30/10 primary/secondary/accent balance, semantic colors reserved for status, WCAG AA contrast (`≥ 4.5:1` text, `≥ 3:1` large text/UI), color never sole indicator.
-- **Typography**: Approved heading/body/mono families and weights, clear size hierarchy, comfortable line height (`1.5+` body) and measure (`65–75ch`), clean line breaks.
-- **Voice & Messaging**: Matches personality traits and context tone, primary value proposition and differentiators clear, zero prohibited hype/unverified claims, consistent product capitalization/terminology, clear CTA.
-- **Imagery, Technical & Legal**: Matches brand photography/illustration style, alt text provided, optimized format/dimensions/file size for target channel (web, email `<1MB`, social), proper licensing/trademark clearance, required disclosures/links intact.
-- **Cross-Channel Touchpoints**: Verify alignment across website (nav, hero, product pages, footer), social profiles/templates, email headers/signatures, and sales/product collateral.
+- **Logo**: approved variant and colorway for the background; clear space, minimum size, formats and prohibitions per [visual-identity.md](visual-identity.md#logo); crisp vector or high-DPI source.
+- **Color**: approved palette and role balance per [visual-identity.md](visual-identity.md#color).
+- **Typography**: approved families and weights; clear hierarchy.
+- **Voice & messaging**: traits, context tone and quality checks per [voice-and-messaging.md](voice-and-messaging.md); no prohibited terms or unverified claims; consistent product naming; clear CTA.
+- **Imagery, technical & legal**: documented imagery style; alt text; format and file size fit the channel (email assets <1MB); licensing and trademark clearance; required disclosures and links intact.
+- **Cross-channel**: website (nav, hero, product pages, footer), social profiles and templates, email headers and signatures, sales and product collateral stay aligned.

@@ -6,7 +6,7 @@
 - **DEFAULT** 沿用已用的 Options API 或 Composition API。Options API 继续用 `data`、`methods`、`computed`、`watch` 和既有生命周期钩子。需要改动 mixin 时核对选项合并、钩子及重复声明的实际行为。保持现有组件职责和项目结构。
 - **MUST** 遵循 Vue 2 的响应式限制。预先声明根数据属性，已响应的嵌套对象新增属性时按需用 `Vue.set` / `this.$set`，数组索引更新用 `splice` 或 set。数组长度直接赋值和对象属性直接增删可能不会触发更新。
 - **MUST** 保持现有 prop、事件、slot 和 `v-model` 契约。Vue 2 自定义组件的默认 `v-model` 使用 `value` / `input`，实际组件可用 `model` 选项改变。按 Options API 的销毁钩子清理资源，维护 Vue Router 3 时使用其接口和守卫语义。
-- **MUST** 采用项目已有的 Vuex、Vue Router、组件库等实际 API。项目已采用 Pinia 时使用支持该 Vue 版本的版本，Pinia 3 只支持 Vue 3。升级 Vue、Vue Router、Vuex、Pinia、构建工具或组件库，以及整项目迁移，均须单独获得明确授权。
+- **MUST** 采用项目已有的 Vuex、Vue Router、组件库等实际 API。项目已采用 Pinia 时使用支持该 Vue 版本的版本，Pinia 3 只支持 Vue 3。构建工具、组件库升级及整项目迁移同样属于须授权的生态升级。
 
 复用[状态归属](state-and-routing.md#状态归属)、[路由与请求](state-and-routing.md#路由与请求)中的通用原则及[工程验证](testing.md)，框架实现以本参考与实际版本为准。
 

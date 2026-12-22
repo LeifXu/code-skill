@@ -4,9 +4,9 @@
 
 ## 用例编排与消费方接口
 
-- 简单项目可将编排与规则放在 `internal/service`；复杂状态判断或多用例共享规则按需拆出。Service 不解析 `*gin.Context`、返回 `gin.H` 或操作持久化 Model。
-- 简单查询直接收业务键，返回无 HTTP 标签的业务结果；复杂用例使用显式业务入参（如 `CreatePayoutCommand`），供 HTTP、Job 或消息入口复用。
-- 在 Service 所在包按用例定义最小接口（如 `AccountReader`），Storage 提供具体实现并由启动层注入，不机械复制实现的所有方法，也不为 mock 定义过宽接口。
+- 简单项目可将编排与规则放在 `internal/service`；复杂状态判断或多用例共享规则按需拆出。层间禁止依赖见[包与依赖方向](architecture-and-wiring.md#go-包与依赖方向)。
+- 简单查询直接收业务键，返回无 HTTP 标签的业务结果；复杂用例使用显式业务入参（如 `CreatePayoutCommand`），供 HTTP、Job 或消息入口复用；不为简单查询引入纯同名拷贝的入参层。
+- 在 Service 所在包按用例定义最小接口（如 `AccountReader`），不机械复制实现的所有方法，也不为 mock 定义过宽接口。
 
 ## 持久化分工与查询映射
 
@@ -27,8 +27,8 @@
 
 ## 事务绑定与执行
 
-- **跨层绑定**：单次查询只依赖读接口。跨写入时，Service 定义回调所需的最小 writer 并决定操作顺序，Storage 将绑定事务的 writer 传给回调（对照[订单用例](../assets/templates/gin-layered-skeleton/internal/service/order_service.go)与 [GORM writer](../assets/templates/gin-layered-skeleton/internal/storage/order_storage.go)）。锁策略、隔离级别与重试条件依据数据库设计和业务契约，不由 ORM 默认行为推断。
+- **跨层绑定**：单次查询只依赖读接口。跨写入时，Service 定义回调所需的最小 writer 并决定操作顺序，Storage 将绑定事务的 writer 传给回调（对照[订单用例](../assets/templates/gin-layered-skeleton/internal/service/order_service.go)与 [GORM writer](../assets/templates/gin-layered-skeleton/internal/storage/order_storage.go)）。锁、隔离级别与重试条件不由 ORM 默认行为推断。
 - **GORM / SQL 事务边界**（依据 [GORM Transaction](https://gorm.io/docs/transactions.html) 与 [Go 事务 API](https://go.dev/doc/database/execute-transactions)，按项目版本核实）：
   - 用调用方 `ctx` 启动最外层 `Transaction`，回调内只用传入的 `tx`。必须撤销写入的业务拒绝和数据库错误返回非空 `error` 触发回滚；返回 `nil` 才尝试提交。
   - **需持久化的业务拒绝**（如幂等失败或拒绝原因记录）：在事务内写入记录后回调返回 `nil`，业务结果暂存用例局部；待确认最外层 `Transaction` 提交成功后，再转为对外业务失败返回。补测须覆盖拒绝提交、回滚分支及提交出错。
-  - 处理最外层 `Transaction` 最终错误。`database/sql` 的 `BeginTx` Context 取消会触发回滚；若连接中断等使提交结果无法确认（GORM 事后回滚亦无法确认库状态），保留结果未知语义，按业务契约查询持久化结果并在核实幂等后安全重试。
+  - 处理最外层 `Transaction` 最终错误。`database/sql` 的 `BeginTx` Context 取消会触发回滚；连接中断等使提交结果无法确认时（GORM 事后回滚亦无法确认库状态），按[结果未知](../../backend-engineering-standards/references/service-boundaries.md#原子性)处理。

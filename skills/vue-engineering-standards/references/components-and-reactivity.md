@@ -1,6 +1,6 @@
 # Vue 3 组件、响应式与 Composable
 
-本参考适用于 Vue 3。已有 Options API 项目沿用已采用的组件写法，按实际版本选取适用的 API。
+本参考适用于 Vue 3。
 
 ## 组件契约
 

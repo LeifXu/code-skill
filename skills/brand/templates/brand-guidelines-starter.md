@@ -188,36 +188,9 @@ Minimum clear space = height of the logo icon (mark)
 
 ---
 
-## 6. Design Components
+## 6. Design Tokens
 
-### Buttons
-
-| Type | Background | Text | Border Radius |
-|------|------------|------|---------------|
-| Primary | #2563EB | #FFFFFF | 8px |
-| Secondary | Transparent | #2563EB | 8px |
-| Tertiary | Transparent | #6B7280 | 8px |
-
-### Spacing Scale
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| xs | 4px | Tight spacing |
-| sm | 8px | Compact elements |
-| md | 16px | Standard spacing |
-| lg | 24px | Section spacing |
-| xl | 32px | Large gaps |
-| 2xl | 48px | Section dividers |
-
-### Border Radius
-
-| Element | Radius |
-|---------|--------|
-| Buttons | 8px |
-| Cards | 12px |
-| Inputs | 8px |
-| Modals | 16px |
-| Pills/Tags | 9999px |
+Spacing, radius and component styles live in the project's design tokens (see `design-system`); link the token source here instead of duplicating values.
 
 ---
 

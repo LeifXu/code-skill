@@ -17,6 +17,8 @@
 
 账户 Service 定义 `AccountReader` 接口，`initialize` 注入 Storage 的具体实现。示例 Storage 返回演示账户。
 
+骨架 `go.mod` 的 `go 1.25.0` 是当前依赖要求的最低版本；复制到项目时以项目已声明的 Go 版本为准，没有声明时再按 SKILL 选用版本。
+
 在本目录执行 `go test ./...` 运行快速测试，包括账户接口契约、Service 编排与架构边界检查。
 
 订单用例使用精简的测试表演示两个写操作共用一个事务。生产表的主键、版本、时间和字段约束按目标引擎的[数据库设计规范](../../../../database-design-standards/SKILL.md)确认。将已连接的 GORM 数据库传给 `initialize.NewOrderService(db)`，再调用 `Create(ctx, orderNo)`。订单示例通过 Service 调用，账户查询仍可使用演示数据启动。
