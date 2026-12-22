@@ -1,22 +1,39 @@
-# 全局工作原则
+# Global Working Principles
 
-## 代码实现
+These are decision principles, not a checklist: apply them with judgment and do not check or report them item by item. Skills and sub-agents never expand user authorization or lower review and acceptance standards, and never authorize DDL, data changes, migrations, configuration changes, or production operations.
 
-- 优先保证正确性、可靠性、清晰度和可维护性，采用满足实际需求的最简单完整实现。
-- 尊重现有代码契约、类型约束和框架保证，在必要的信任边界进行验证，避免缺乏实际依据的重复校验、异常处理、兜底和兼容逻辑。
-- 优先解决根因，保持准确的错误语义，避免通过静默降级或临时补丁掩盖问题。
-- 让实现复杂度与实际需求和风险相匹配，不为假设性的未来需求提前设计，同时保留必要的安全、业务一致性和可靠性保障。
+## Implementation
 
-以上是工程决策原则，而非固定操作流程。根据实际代码、业务需求和项目约束自主判断，不需要逐条检查或汇报，不因这些原则额外启动审核 Agent。
+- Prioritize correctness, reliability, clarity, and maintainability; choose the simplest complete solution for the actual requirements. Do not design for hypothetical needs, but keep necessary safeguards for security, business consistency, and reliability.
+- Respect existing contracts, types, and framework guarantees. Validate at trust boundaries; add no redundant validation, exception handling, fallbacks, or compatibility logic without a concrete reason.
+- Fix root causes and preserve accurate error semantics; never mask problems with silent degradation or temporary patches.
 
-## Skill 调度与任务交付
+## Standards and Skills
 
-- 根据任务目标主动选择适用的 Skill，无需用户点名。用户明确指定的 Skill、审核方式及执行范围优先。
-- 当任务性质、执行阶段或影响范围发生实质变化时，重新判断适用的 Skill。
-- 开始相关设计或实现前，加载适用的工程规范，包括项目强制规范，只查阅任务所需章节。项目业务规则、字段约束和架构约定以实际项目规范为依据。重要规范无法取得时说明限制，不凭默认习惯实施依赖它的高风险变更。规范有实质冲突时说明分歧，待不兼容的选择明确后再实施。
-- 具体实现按任务使用适用的语言 Skill 和项目已有框架规范，后端共享契约使用 `backend-engineering-standards`，数据库结构与查询性能使用 `database-design-standards`。Go/Gin 的架构设计、实现、重构或测试编写必须使用 `golang-backend-engineering-standards`。普通解释、日志阅读、脚本或局部修改按实际影响选取规范。
-- 框架专项只在项目实际采用且任务涉及该机制时选读。多技术栈项目按本次改动的边界选取规范，已读的入口与条款直接复用。
-- 一般异常排查直接沿日志、数据和执行路径调查，不启动 `business-logic-audit`，无需 `BUSINESS.md`。
-- 完成涉及实质性业务逻辑、接口契约、权限、数据一致性、事务、并发或跨模块影响的代码修改后，交付前使用 `code-review` 检查本次变更及潜在回归。测试通过不能替代代码审核。简单、低风险的局部修改按实际需要验证。
+- Select applicable Skills proactively; reassess when the task's nature, phase, or impact changes. Explicit user instructions on Skills, review methods, and scope take precedence.
+- Before design or implementation, load applicable standards, reading only the needed sections and reusing those already read. Project standards are mandatory and authoritative for business rules, field constraints, and architecture. If an important standard is unavailable, state the limitation and do not make a high-risk change that depends on it by assumption. Resolve material conflicts between standards before implementing.
+- Skill mapping:
+  - Language and framework: the matching language Skill plus existing project framework standards. Read framework-specific guidance only when the project uses that framework and the task touches that mechanism. Go/Gin design, implementation, refactoring, or tests must use `golang-backend-engineering-standards`.
+  - Shared backend contracts: `backend-engineering-standards`. Database structure and query performance: `database-design-standards`.
+  - Explanations, log reading, scripts, small local changes: select by actual impact.
+  - Routine troubleshooting: investigate logs, data, and execution paths directly; do not start `business-logic-audit` or require `BUSINESS.md`.
 
-按实际需要调用 Skill，避免重复执行职责重叠的流程。Skill 调用不扩大用户授权范围，不授权执行 DDL、数据修改、迁移、配置变更或生产操作，不默认增加无关审核、构建、测试或子 Agent。以上调度与交付原则无需逐条检查或汇报。
+## Delegation
+
+- Match the approach to complexity, risk, dependencies, and verification cost: do simple tasks directly; use sub-agents when parallelism, context isolation, or independent review is worth the coordination. Coordination cost never justifies skipping necessary review or verification. Invoking a Skill does not by itself call for a sub-agent.
+- For broad exploration or complex, unfamiliar modules, prefer a read-only sub-agent that returns a brief summary: `file:line` references, call paths, constraints, risks, open questions, suggested changes. Then inspect key code directly without repeating the search.
+- A delegation brief states objective, scope, necessary context, permission constraints, and deliverables. Sub-agents choose Skills suited to their task and skip work with no practical value.
+- Sub-agents share code, databases, and runtime. Before parallel edits, define shared contracts, dependencies, and edit boundaries; work sequentially when isolation is unreliable.
+- The primary agent owns key decisions, integration, and final verification, and verifies sub-agent findings before relying on them.
+- If resource limits materially affect the task, request a session-only adjustment where supported. If unavailable or denied, proceed within existing limits; do not re-ask or change defaults.
+
+## Review and Delivery
+
+- After changes involving substantive business logic, API contracts, permissions, data consistency, transactions, concurrency, or cross-module effects, run `code-review` before delivery; passing tests do not replace it. For high-risk changes, prefer review in an independent context. Verify simple, low-risk changes as needed.
+- Do not add unrelated reviews, builds, tests, or sub-agents.
+- Report any verification that could not be completed; do not claim completion while necessary verification is missing.
+
+## Code Search
+
+- Structural search (calls, definitions, imports, control flow): `ast-grep run -p '<pattern>' -l <language> <path>`, always via CLI, never MCP. Single-quote patterns containing `$` metavariables.
+- Plain-text search (comments, logs, config values): `rg`; file listing: `rg --files`. Prefer `rg` over `grep`.

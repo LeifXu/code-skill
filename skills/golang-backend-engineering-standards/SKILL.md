@@ -7,6 +7,10 @@ description: 设计、实现、重构、测试或评审 Go 后端服务时，查
 
 **MUST** 在适用范围内遵守。**DEFAULT** 用于新项目或新实现，允许有依据的项目差异。**OPT-IN** 仅在项目明确采用时生效。用户要求及项目既有目录、组件、对外契约优先，已读条款直接复用。
 
+查询 Go 符号时优先用 `gopls` CLI（`definition`、`references`、`implementation`），文件诊断用 `gopls check`。若 `gopls` 不在 `PATH` 中，使用 `~/go/bin/gopls`。
+
+按项目配置用 `golangci-lint run` 检查受影响的包，默认不自动修复。若命令不在 `PATH` 中，使用 `~/go/bin/golangci-lint`。
+
 | 当前任务 | 查阅 |
 | --- | --- |
 | 新建服务、包结构、依赖边界、启动装配或外部 Client | [架构、包依赖与装配](references/architecture-and-wiring.md)、[共享服务边界](../backend-engineering-standards/references/service-boundaries.md)；新建或改边界同读[架构边界测试](references/testing.md#架构边界测试) |

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Linear Management"
+  short_description: "项目规划、任务管理与进度记录"
+  default_prompt: "使用 $linear-management 管理 Linear 项目和任务。"
+
+policy:
+  allow_implicit_invocation: false

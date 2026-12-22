@@ -11,6 +11,8 @@ description: 设计、实现、重构或测试 Python 脚本、数据处理、�
 - **MUST** 新建 Web/API 后端用 FastAPI、Pydantic，显式注入服务、持久化组件、资源和客户端。MySQL/MariaDB 用 asyncmy 和参数化原生 SQL，保持无 ORM。
 - **MUST** 既有项目遵循 Python 兼容范围、技术栈和公开契约。工具链、框架、驱动或架构迁移须明确授权。
 
+优先沿用项目工具链和配置。按变更范围选用 `ruff check --no-fix` 检查代码、`ruff format --check` 检查格式、`pyright` 检查类型。
+
 ## 按任务选读
 
 已读条款直接复用。普通脚本仅选所需语言及工具链条款，简单 Handler 按改动选读。
